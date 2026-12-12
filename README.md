@@ -26,3 +26,8 @@ App/PWA separado para organizar contas e despesas domésticas.
 - modo escuro;
 - dados salvos no navegador;
 - layout mobile-first.
+
+## Funciona sem internet
+- O React fica na pasta `vendor/` e o app já vem compilado em `app.js` (o código-fonte está em `app.jsx`).
+- O `sw.js` guarda o app no aparelho: com internet ele atualiza, sem internet usa a cópia guardada.
+- Para isso funcionar, o app precisa ser aberto uma vez com internet depois de cada atualização.
