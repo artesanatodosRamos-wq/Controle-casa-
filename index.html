@@ -203,6 +203,62 @@
   .cc-mais-dica{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; font-size:12.5px; color:var(--ink-dim); line-height:1.5; margin-top:12px; }
 
   .cc-toast{ position:fixed; left:50%; bottom:96px; transform:translateX(-50%); background:var(--ink); color:var(--paper); font-size:13px; padding:9px 16px; border-radius:99px; box-shadow:var(--shadow); z-index:60; }
+  /* ---------- Compras ---------- */
+  .cp-abas{ display:flex; gap:4px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:4px; margin-bottom:14px; }
+  .cp-abas button{ flex:1; border:none; background:none; color:var(--ink-dim); font-family:inherit; font-size:14px; font-weight:600; padding:10px 4px; border-radius:9px; cursor:pointer; }
+  .cp-abas button.ativo{ background:var(--accent); color:var(--accent-ink); }
+  .cp-form{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:12px; display:flex; flex-direction:column; gap:10px; }
+  .cp-input{ flex:1 1 150px; min-width:0; border:1px solid var(--line); border-radius:10px; padding:11px 12px; font-size:16px; background:var(--paper); color:var(--ink); font-family:inherit; }
+  .cp-select{ height:44px; border:1px solid var(--line); border-radius:10px; background:var(--paper); color:var(--ink); padding:0 8px; font-size:15px; font-family:inherit; }
+  .cp-linha{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .cp-linha > *{ min-width:0; }
+  .cp-recuo{ padding-left:42px; }
+  .cp-fim{ justify-content:flex-end; }
+  .cp-qtd{ display:flex; align-items:center; height:44px; border:1px solid var(--line); border-radius:10px; background:var(--paper); }
+  .cp-qtd.fechado{ border-color:var(--pago-ink); } .cp-qtd.aberto{ border-color:var(--warn); }
+  .cp-qtd button{ width:38px; height:100%; border:none; background:none; color:var(--ink); font-size:20px; font-weight:700; cursor:pointer; font-family:inherit; }
+  .cp-qtd input{ width:46px; text-align:center; border:none; background:none; color:var(--ink); font-size:16px; font-weight:700; font-family:"IBM Plex Mono",ui-monospace,monospace; }
+  .cp-rs{ display:flex; align-items:center; height:44px; border:1px solid var(--line); border-radius:10px; background:var(--paper); padding-left:10px; flex:1 1 120px; max-width:190px; }
+  .cp-rs span{ font-size:13px; font-weight:700; color:var(--ink-dim); }
+  .cp-rs input{ width:100%; min-width:0; border:none; background:none; color:var(--ink); font-size:16px; padding:0 8px; font-family:"IBM Plex Mono",ui-monospace,monospace; }
+  .cp-titulo{ margin-top:20px; } .cp-conta{ font-size:13px; color:var(--ink-dim); }
+  .cp-item{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px 10px 10px 8px; margin-bottom:9px; display:flex; flex-direction:column; gap:8px; }
+  .cp-nome{ flex:1; font-weight:700; font-size:15px; display:flex; flex-direction:column; overflow-wrap:anywhere; }
+  .cp-tag{ font-weight:400; font-size:12px; color:var(--pago-ink); }
+  .cp-emb{ font-weight:400; font-size:12px; color:var(--ink-dim); }
+  .cp-item.ok .cp-nome{ text-decoration:line-through; color:var(--ink-dim); font-weight:400; }
+  .cp-check{ width:34px; height:44px; border:none; background:none; display:flex; align-items:center; justify-content:center; cursor:pointer; flex-shrink:0; }
+  .cp-check span{ width:24px; height:24px; border:2px solid var(--accent); border-radius:7px; display:flex; align-items:center; justify-content:center; color:var(--accent-ink); }
+  .cp-item.ok .cp-check span{ background:var(--accent); }
+  .cp-x{ color:var(--danger); width:44px; height:44px; flex-shrink:0; }
+  .cp-un{ font-size:13px; color:var(--ink-dim); width:26px; }
+  .cp-sub{ margin-left:auto; font-family:"IBM Plex Mono",ui-monospace,monospace; font-weight:700; font-size:15px; }
+  .cp-sub.vazio{ font-family:inherit; font-weight:400; font-size:12.5px; color:var(--ink-dim); }
+  .cp-total{ margin-top:16px; border-color:var(--accent); }
+  .cp-acoes{ display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+  .cp-acoes .cc-btn{ flex:1 1 150px; min-height:44px; justify-content:center; }
+  .cp-cx{ display:flex; flex-direction:column; gap:3px; }
+  .cp-rot{ font-size:11.5px; font-weight:600; color:var(--ink-dim); }
+  .cp-rot.fechado{ color:var(--pago-ink); } .cp-rot.aberto{ color:var(--warn-ink); }
+  .cp-item.acabou{ border-color:var(--danger); }
+  .cp-abrir{ color:var(--warn-ink); min-height:44px; } .cp-comprar{ color:var(--accent); min-height:44px; font-weight:700; }
+  .cp-barra{ height:10px; border-radius:99px; background:var(--paper); border:1px solid var(--line); overflow:hidden; margin-top:10px; }
+  .cp-barra.fina{ height:7px; margin:0 0 0 4px; }
+  .cp-barra i{ display:block; height:100%; background:var(--pago-ink); border-radius:99px; }
+  .cp-barra i.parcial{ background:var(--warn); }
+  .cp-ess{ border-left-width:5px; padding-left:10px; }
+  .cp-ess.comprar{ border-left-color:var(--danger); } .cp-ess.lista{ border-left-color:var(--warn); } .cp-ess.ok{ border-left-color:var(--pago-ink); }
+  .cp-filtros{ display:flex; gap:6px; flex-wrap:wrap; margin:6px 0 12px; }
+  .cp-filtro{ border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:99px; padding:9px 13px; font-size:13px; font-weight:600; cursor:pointer; font-family:inherit; }
+  .cp-filtro span{ color:var(--ink-dim); margin-left:2px; }
+  .cp-filtro.ativo{ background:var(--ink); color:var(--paper); border-color:var(--ink); }
+  .cp-filtro.ativo span{ color:inherit; opacity:.75; }
+  .cp-filtro.comprar.ativo{ background:var(--danger); border-color:var(--danger); color:#fff; }
+  .cp-filtro.lista.ativo{ background:var(--warn); border-color:var(--warn); color:#fff; }
+  .cp-filtro.ok.ativo{ background:var(--pago-ink); border-color:var(--pago-ink); color:#fff; }
+  .cc-tab-btn{ min-width:0; }
+  .cp-form > .cp-input{ flex:none; }
+  .cp-ess .cp-qtd button{ width:32px; } .cp-ess .cp-qtd input{ width:38px; }
 </style>
 </head>
 <body>
@@ -244,6 +300,7 @@ function Icon({ nome, size = 18 }) {
     clock: <><circle cx="12" cy="12" r="9" {...p} /><polyline points="12 7 12 12 15.5 14" {...p} /></>,
     home: <><path d="M3 11.5 12 4l9 7.5" {...p} /><path d="M5 10.5v10.5h14V10.5" {...p} /></>,
     shield: <><path d="M12 3l8 4v5c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7Z" {...p} /><line x1="12" y1="8" x2="12" y2="13" {...p} /><circle cx="12" cy="16" r="0.9" fill="currentColor" stroke="none" /></>,
+    cart: <><circle cx="9" cy="20" r="1.4" fill="currentColor" stroke="none" /><circle cx="18" cy="20" r="1.4" fill="currentColor" stroke="none" /><path d="M2 3h3l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h8.8a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2" {...p} /></>,
     loader: <circle cx="12" cy="12" r="9" strokeDasharray="42 14" {...p} />,
   };
   return <svg width={size} height={size} viewBox="0 0 24 24">{mapa[nome]}</svg>;
@@ -260,6 +317,7 @@ const CATEGORIAS = [
   { id: "condominio", nome: "Condomínio",           empresaPadrao: "Condomínio",   emoji: "🏢", cor: "#5C6659" },
   { id: "aluguel",    nome: "Aluguel/Financiamento",empresaPadrao: "Imobiliária",  emoji: "🏠", cor: "#8A5A3B" },
   { id: "assinatura", nome: "Assinatura",           empresaPadrao: "iFood",        emoji: "🍔", cor: "#D8473F" },
+  { id: "mercado",    nome: "Mercado",              empresaPadrao: "Mercado",      emoji: "🛒", cor: "#2F8053" },
   { id: "outros",     nome: "Outra despesa",        empresaPadrao: "",             emoji: "📄", cor: "#6B6459" },
 ];
 const catById = (id) => CATEGORIAS.find((c) => c.id === id) || CATEGORIAS[CATEGORIAS.length - 1];
@@ -298,6 +356,20 @@ function ControleCasa() {
   const [bills, setBills] = useState(() => storage.get("controle-casa:bills") || []);
   const [avulsas, setAvulsas] = useState(() => storage.get("controle-casa:avulsas") || []);
   const [payments, setPayments] = useState(() => storage.get("controle-casa:payments") || {});
+
+  const [compras, setCompras] = useState(() => storage.get("controle-casa:compras") || []);
+  const [despensa, setDespensa] = useState(() => storage.get("controle-casa:despensa") || []);
+  const [essenciais, setEssenciais] = useState(() => storage.get("controle-casa:essenciais") || cestaPadrao());
+  const [precos, setPrecos] = useState(() => storage.get("controle-casa:precos") || {});
+  useEffect(() => { storage.set("controle-casa:compras", compras); }, [compras]);
+  useEffect(() => { storage.set("controle-casa:despensa", despensa); }, [despensa]);
+  useEffect(() => { storage.set("controle-casa:essenciais", essenciais); }, [essenciais]);
+  useEffect(() => { storage.set("controle-casa:precos", precos); }, [precos]);
+  const lancarCompra = (total) => {
+    const dia = hojeLocal();
+    setAvulsas((list) => [...list, { id: uid(), categoria: "mercado", empresa: "Compras do mercado", valor: total, vencimento: dia, pago: true, dataPagamento: dia }]);
+    setToast("Compra lançada nas despesas");
+  };
 
   const hoje = useRef(new Date()).current;
   const [cursor, setCursor] = useState({ y: hoje.getFullYear(), m: hoje.getMonth() });
@@ -440,13 +512,13 @@ function ControleCasa() {
         </button>
       </header>
 
-      <div className="cc-mes-nav">
+      {tab !== "compras" && <div className="cc-mes-nav">
         <button aria-label="Mês anterior" onClick={() => mudarMes(-1)}><Icon nome="chevronLeft" size={20} /></button>
         <button className="cc-mes-pill" onClick={() => setPickerMes(true)}>
           <Icon nome="calendar" size={14} /><span>{MESES[cursor.m].toUpperCase()} {cursor.y}</span>
         </button>
         <button aria-label="Próximo mês" onClick={() => mudarMes(1)}><Icon nome="chevronRight" size={20} /></button>
-      </div>
+      </div>}
 
       <main className="cc-conteudo">
         {tab === "inicio" && (
@@ -470,6 +542,11 @@ function ControleCasa() {
         {tab === "calendario" && (
           <TabCalendario cursor={cursor} itensDoMes={itensDoMes} statusDe={statusDe} diaSelecionado={diaCalendario} setDiaSelecionado={setDiaCalendario} />
         )}
+        {tab === "compras" && (
+          <TabCompras compras={compras} setCompras={setCompras} despensa={despensa} setDespensa={setDespensa}
+            essenciais={essenciais} setEssenciais={setEssenciais} precos={precos} setPrecos={setPrecos}
+            onLancar={lancarCompra} avisar={setToast} />
+        )}
         {tab === "relatorios" && <TabRelatorios serieMeses={ultimosSeisMeses} itensDoMes={itensDoMes} cursor={cursor} />}
         {tab === "categorias" && <TabCategorias itensDoMes={itensDoMes} onAbrirCategoria={abrirNovoNaCategoria} />}
         {tab === "mais" && <TabMais tema={tema} setTema={setTema} onLimpar={limparDados} totalContas={bills.length + avulsas.length} />}
@@ -482,6 +559,7 @@ function ControleCasa() {
 
       <nav className="cc-tabbar">
         <TabBtn ativo={tab === "inicio"} onClick={() => setTab("inicio")} nome="home" label="Início" />
+        <TabBtn ativo={tab === "compras"} onClick={() => setTab("compras")} nome="cart" label="Compras" />
         <TabBtn ativo={tab === "calendario"} onClick={() => setTab("calendario")} nome="calendar" label="Calendário" />
         <TabBtn ativo={tab === "relatorios"} onClick={() => setTab("relatorios")} nome="bars" label="Relatórios" />
         <TabBtn ativo={tab === "categorias"} onClick={() => setTab("categorias")} nome="tag" label="Categorias" />
@@ -494,7 +572,7 @@ function ControleCasa() {
             <div className="cc-brand" style={{ marginBottom: 18 }}>
               <span className="cc-brand-icone"><Icon nome="home" size={16} /></span><span>CONTROLE CASA</span>
             </div>
-            {[["inicio", "home", "Início"], ["calendario", "calendar", "Calendário"], ["relatorios", "bars", "Relatórios"], ["categorias", "tag", "Categorias"], ["mais", "dots", "Mais"]].map(([id, icone, label]) => (
+            {[["inicio", "home", "Início"], ["compras", "cart", "Compras"], ["calendario", "calendar", "Calendário"], ["relatorios", "bars", "Relatórios"], ["categorias", "tag", "Categorias"], ["mais", "dots", "Mais"]].map(([id, icone, label]) => (
               <button key={id} className={`cc-drawer-item ${tab === id ? "ativo" : ""}`} onClick={() => { setTab(id); setDrawerAberto(false); }}>
                 <Icon nome={icone} size={18} /> {label}
               </button>
@@ -519,6 +597,331 @@ function ControleCasa() {
 
       {toast && <div className="cc-toast">{toast}</div>}
     </div>
+  );
+}
+
+/* ---------- Compras: lista, despensa e essenciais ---------- */
+const CESTA_BASICA = [
+  ["Arroz", "pacote 5 kg", 3, "pct"], ["Feijão", "pacote 1 kg", 18, "pct"], ["Carne", "kg", 24, "kg"],
+  ["Leite", "caixa 1 L", 30, "cx"], ["Farinha de trigo", "pacote 1 kg", 6, "pct"], ["Batata", "kg", 24, "kg"],
+  ["Tomate", "kg", 36, "kg"], ["Pão francês", "kg", 24, "kg"], ["Café", "pacote 500 g", 5, "pct"],
+  ["Banana", "dúzia", 30, "dz"], ["Açúcar", "pacote 1 kg", 12, "pct"], ["Óleo de soja", "garrafa 900 ml", 4, "un"],
+  ["Manteiga", "pote 500 g", 6, "un"],
+];
+const cestaPadrao = () => CESTA_BASICA.map(([nome, emb, q, un]) => ({ id: uid(), nome, emb, q, un }));
+const UNIDADES = ["un", "kg", "g", "L", "ml", "pct", "cx", "dz"];
+const passoDe = (u) => (u === "kg" || u === "L" ? 0.5 : u === "g" || u === "ml" ? 100 : 1);
+const arred = (n) => Math.round((Number(n) || 0) * 100) / 100;
+const fmtQ = (n) => (Number.isInteger(n) ? String(n) : String(arred(n)).replace(".", ","));
+const lerNumero = (s) => { const n = parseFloat(String(s).replace(",", ".")); return isNaN(n) ? 0 : n; };
+const lerPreco = (s) => {
+  let t = String(s).trim().replace(/[^\d,.]/g, "");
+  if (t.includes(",")) t = t.replace(/\./g, "").replace(",", ".");
+  const n = parseFloat(t);
+  return n > 0 ? arred(n) : 0;
+};
+const chaveNome = (n) => String(n).trim().toLowerCase();
+const mesmoNome = (a, b) => chaveNome(a) === chaveNome(b);
+const subtotal = (i) => arred((i.preco || 0) * (i.q || 0));
+const hojeLocal = () => { const d = new Date(); return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; };
+
+function Contador({ valor, onChange, passo = 1, rotulo, inteiro, tom }) {
+  const [txt, setTxt] = useState(null);
+  const confirmar = () => {
+    if (txt === null) return;
+    const n = Math.max(0, lerNumero(txt));
+    onChange(inteiro ? Math.round(n) : arred(n));
+    setTxt(null);
+  };
+  return (
+    <div className={`cp-qtd ${tom || ""}`}>
+      <button type="button" aria-label={`Menos: ${rotulo}`} onClick={() => onChange(Math.max(0, arred(valor - passo)))}>−</button>
+      <input inputMode={inteiro ? "numeric" : "decimal"} value={txt !== null ? txt : fmtQ(valor)} aria-label={rotulo}
+        onChange={(e) => setTxt(e.target.value)} onBlur={confirmar} onKeyDown={(e) => { if (e.key === "Enter") e.target.blur(); }} />
+      <button type="button" aria-label={`Mais: ${rotulo}`} onClick={() => onChange(arred(valor + passo))}>+</button>
+    </div>
+  );
+}
+
+function CampoPreco({ valor, onChange, rotulo, placeholder }) {
+  const [txt, setTxt] = useState(null);
+  const confirmar = () => { if (txt !== null) { onChange(lerPreco(txt)); setTxt(null); } };
+  return (
+    <label className="cp-rs">
+      <span>R$</span>
+      <input inputMode="decimal" placeholder={placeholder || "0,00"} aria-label={rotulo}
+        value={txt !== null ? txt : valor ? valor.toFixed(2).replace(".", ",") : ""}
+        onChange={(e) => setTxt(e.target.value)} onBlur={confirmar} onKeyDown={(e) => { if (e.key === "Enter") e.target.blur(); }} />
+    </label>
+  );
+}
+
+function TabCompras({ compras, setCompras, despensa, setDespensa, essenciais, setEssenciais, precos, setPrecos, onLancar, avisar }) {
+  const [sub, setSub] = useState(() => storage.get("controle-casa:compras-aba") || "lista");
+  useEffect(() => { storage.set("controle-casa:compras-aba", sub); }, [sub]);
+
+  const achaDesp = (nome) => despensa.find((d) => mesmoNome(d.nome, nome));
+  const naLista = (nome) => compras.find((i) => !i.ok && mesmoNome(i.nome, nome));
+  const precoLembrado = (nome) => precos[chaveNome(nome)] || 0;
+  const lembrar = (nome, p) => { if (p > 0) setPrecos((m) => ({ ...m, [chaveNome(nome)]: p })); };
+  const emCasa = (e) => { const d = achaDesp(e.nome); return d ? d.f + d.a : 0; };
+  const falta = (e) => Math.max(0, arred(e.q - emCasa(e)));
+  const estado = (e) => { const fl = falta(e); if (!fl) return "ok"; const l = naLista(e.nome); return l && l.q >= fl ? "lista" : "comprar"; };
+
+  const novoItem = (nome, q, un, preco) => ({ id: uid(), nome: nome.trim(), q, un, ok: false, preco: preco || precoLembrado(nome) });
+  const addLista = (nome, q, un, preco) => setCompras((list) => {
+    const igual = list.find((i) => !i.ok && mesmoNome(i.nome, nome) && i.un === un);
+    if (igual) return list.map((i) => (i === igual ? { ...i, q: arred(i.q + q), preco: preco || i.preco } : i));
+    return [novoItem(nome, q, un, preco), ...list];
+  });
+  const garantirNaLista = (list, nome, q, un) => {
+    const i = list.find((x) => !x.ok && mesmoNome(x.nome, nome));
+    if (i) return i.q >= q ? list : list.map((x) => (x === i ? { ...x, q } : x));
+    return [novoItem(nome, q, un), ...list];
+  };
+  const mudarItem = (id, patch) => setCompras((list) => list.map((i) => (i.id === id ? { ...i, ...patch } : i)));
+  const mudarDesp = (nome, fn) => setDespensa((list) => {
+    const d = list.find((x) => mesmoNome(x.nome, nome));
+    if (d) return list.map((x) => (x === d ? { ...x, ...fn(x) } : x));
+    const novo = { id: uid(), nome: nome.trim(), f: 0, a: 0 };
+    return [{ ...novo, ...fn(novo) }, ...list];
+  });
+  const abrirUm = (nome) => { const d = achaDesp(nome); if (d && d.f > 0) { mudarDesp(nome, (x) => ({ f: x.f - 1, a: x.a + 1 })); avisar(`Abriu um ${d.nome}`); } };
+
+  const pend = compras.filter((i) => !i.ok);
+  const noCarrinho = compras.filter((i) => i.ok);
+  const totalCarrinho = arred(noCarrinho.reduce((s, i) => s + subtotal(i), 0));
+  const totalLista = arred(compras.reduce((s, i) => s + subtotal(i), 0));
+  const semPreco = noCarrinho.filter((i) => !i.preco).length;
+
+  /* formulários */
+  const [fNome, setFNome] = useState(""); const [fQ, setFQ] = useState(1); const [fUn, setFUn] = useState("un"); const [fPreco, setFPreco] = useState(0);
+  const [dNome, setDNome] = useState(""); const [dF, setDF] = useState(1); const [dA, setDA] = useState(0);
+  const [eNome, setENome] = useState(""); const [eEmb, setEEmb] = useState(""); const [eQ, setEQ] = useState(1); const [eUn, setEUn] = useState("un");
+  const [buscaD, setBuscaD] = useState(""); const [filtroE, setFiltroE] = useState("todos");
+
+  const enviarLista = (ev) => {
+    ev.preventDefault(); const nome = fNome.trim(); if (!nome) return;
+    lembrar(nome, fPreco); addLista(nome, fQ || 1, fUn, fPreco);
+    setFNome(""); setFQ(1); setFPreco(0);
+  };
+  const enviarDesp = (ev) => {
+    ev.preventDefault(); const nome = dNome.trim(); if (!nome) return;
+    if (achaDesp(nome)) avisar(`Somei em ${nome}`);
+    mudarDesp(nome, (x) => ({ f: x.f + dF, a: x.a + dA }));
+    setDNome(""); setDF(1); setDA(0);
+  };
+  const enviarEss = (ev) => {
+    ev.preventDefault(); const nome = eNome.trim(); if (!nome) return;
+    setEssenciais((list) => {
+      const ex = list.find((e) => mesmoNome(e.nome, nome));
+      if (ex) return list.map((e) => (e === ex ? { ...e, q: eQ, un: eUn, emb: eEmb.trim() || e.emb } : e));
+      return [...list, { id: uid(), nome, emb: eEmb.trim(), q: eQ, un: eUn }];
+    });
+    setENome(""); setEEmb(""); setEQ(1);
+  };
+
+  const copiar = async () => {
+    if (!pend.length) { avisar("Não há itens pendentes"); return; }
+    const tot = arred(pend.reduce((s, i) => s + subtotal(i), 0));
+    const txt = "Lista de compras:\n" + pend.map((i) => `- ${i.nome}: ${fmtQ(i.q)} ${i.un}${i.preco ? ` (${fmtBRL(subtotal(i))})` : ""}`).join("\n") + (tot ? `\nEstimativa: ${fmtBRL(tot)}` : "");
+    try { await navigator.clipboard.writeText(txt); avisar("Lista copiada"); } catch (e) { avisar("Não consegui copiar"); }
+  };
+  const guardarNaDespensa = () => {
+    if (!noCarrinho.length) { avisar("Marque os itens que pegou primeiro"); return; }
+    setDespensa((list) => {
+      let nova = [...list];
+      noCarrinho.forEach((i) => {
+        const n = ["un", "pct", "cx", "dz"].includes(i.un) ? Math.max(1, Math.round(i.q)) : 1;
+        const d = nova.find((x) => mesmoNome(x.nome, i.nome));
+        nova = d ? nova.map((x) => (x === d ? { ...x, f: x.f + n } : x)) : [{ id: uid(), nome: i.nome, f: n, a: 0 }, ...nova];
+      });
+      return nova;
+    });
+    setCompras((list) => list.filter((i) => !i.ok));
+    avisar(`${noCarrinho.length} item(ns) guardado(s) na despensa`);
+  };
+  const lancar = () => {
+    if (!totalCarrinho) { avisar("Coloque preço nos itens do carrinho"); return; }
+    if (window.confirm(`Lançar ${fmtBRL(totalCarrinho)} como despesa paga hoje (categoria Mercado)?`)) onLancar(totalCarrinho);
+  };
+  const mandarFaltando = () => {
+    const f = essenciais.filter((e) => falta(e) > 0);
+    if (!f.length) { avisar("Não falta nada. Casa completa!"); return; }
+    setCompras((list) => f.reduce((l, e) => garantirNaLista(l, e.nome, falta(e), e.un), list));
+    avisar(`${f.length} item(ns) na lista de compras`);
+  };
+  const mandarAcabados = () => {
+    const z = despensa.filter((d) => d.f + d.a === 0);
+    if (!z.length) { avisar("Nenhum item acabou"); return; }
+    setCompras((list) => z.reduce((l, d) => garantirNaLista(l, d.nome, 1, "un"), list));
+    avisar(`${z.length} item(ns) na lista de compras`);
+  };
+
+  const itemLista = (it) => {
+    const d = achaDesp(it.nome);
+    return (
+      <article key={it.id} className={`cp-item ${it.ok ? "ok" : ""}`}>
+        <div className="cp-linha">
+          <button className="cp-check" aria-label={`Marcar ${it.nome}`} onClick={() => mudarItem(it.id, { ok: !it.ok })}><span>{it.ok && <Icon nome="check" size={14} />}</span></button>
+          <span className="cp-nome">{it.nome}{d && <small className="cp-tag">Em casa: {d.f} fechado(s), {d.a} aberto(s)</small>}</span>
+          <button className="cc-icon-btn cp-x" aria-label={`Remover ${it.nome}`} onClick={() => setCompras((l) => l.filter((x) => x.id !== it.id))}><Icon nome="trash" size={16} /></button>
+        </div>
+        <div className="cp-linha cp-recuo">
+          <Contador valor={it.q} passo={passoDe(it.un)} rotulo={`quantidade de ${it.nome}`} onChange={(q) => mudarItem(it.id, { q })} />
+          <span className="cp-un">{it.un}</span>
+          <CampoPreco valor={it.preco} rotulo={`preço de ${it.nome}`} onChange={(p) => { mudarItem(it.id, { preco: p }); lembrar(it.nome, p); }} />
+          <span className={`cp-sub ${it.preco ? "" : "vazio"}`}>{it.preco ? fmtBRL(subtotal(it)) : "sem preço"}</span>
+        </div>
+      </article>
+    );
+  };
+
+  const contFiltro = { todos: essenciais.length, comprar: 0, lista: 0, ok: 0 };
+  essenciais.forEach((e) => { contFiltro[estado(e)]++; });
+  const completos = contFiltro.ok;
+  const despVisivel = despensa.filter((d) => !buscaD.trim() || chaveNome(d.nome).includes(chaveNome(buscaD)));
+  const essVisivel = essenciais.filter((e) => filtroE === "todos" || estado(e) === filtroE);
+
+  return (
+    <section className="cc-secao">
+      <div className="cp-abas" role="tablist">
+        {[["lista", "Lista"], ["despensa", "Despensa"], ["essenciais", "Essenciais"]].map(([id, nome]) => (
+          <button key={id} role="tab" aria-selected={sub === id} className={sub === id ? "ativo" : ""} onClick={() => setSub(id)}>{nome}</button>
+        ))}
+      </div>
+
+      {sub === "lista" && (<>
+        <form className="cp-form" onSubmit={enviarLista}>
+          <input className="cp-input" value={fNome} onChange={(e) => setFNome(e.target.value)} placeholder="O que você precisa? Ex.: arroz" />
+          <div className="cp-linha">
+            <Contador valor={fQ} passo={passoDe(fUn)} rotulo="quantidade" onChange={setFQ} />
+            <select className="cp-select" value={fUn} onChange={(e) => setFUn(e.target.value)} aria-label="Unidade">{UNIDADES.map((u) => <option key={u}>{u}</option>)}</select>
+            <CampoPreco valor={fPreco} rotulo="preço por unidade" placeholder="Preço" onChange={setFPreco} />
+          </div>
+          <button type="submit" className="cc-btn cc-btn-primario" disabled={!fNome.trim()}><Icon nome="plus" size={15} /> Adicionar</button>
+        </form>
+
+        <div className="cc-secao-topo cp-titulo"><h2>Para comprar</h2><span className="cp-conta">{pend.length || ""}</span></div>
+        {pend.length ? pend.map(itemLista) : <div className="cc-vazio"><p className="cc-vazio-sub">Nada pendente. Adicione um item acima.</p></div>}
+
+        <div className="cc-secao-topo cp-titulo"><h2>No carrinho</h2><span className="cp-conta">{noCarrinho.length || ""}</span></div>
+        {noCarrinho.length ? noCarrinho.map(itemLista) : <div className="cc-vazio"><p className="cc-vazio-sub">Toque no quadradinho quando pegar um item.</p></div>}
+
+        <section className="cc-resumo-card cp-total">
+          <p className="cc-resumo-rotulo">Total no carrinho</p>
+          <p className="cc-resumo-valor">{fmtBRL(totalCarrinho)}</p>
+          <p className="cc-resumo-sub">{noCarrinho.length ? (semPreco ? `${semPreco} item(ns) no carrinho sem preço` : `${noCarrinho.length} item(ns) somados`) : "Marque os itens que pegou"}{totalLista ? ` · Lista toda: ${fmtBRL(totalLista)}` : ""}</p>
+          <button className="cc-btn cc-btn-primario" style={{ width: "100%", marginTop: 12 }} onClick={lancar} disabled={!totalCarrinho}>Lançar nas despesas do mês</button>
+        </section>
+
+        <div className="cp-acoes">
+          <button className="cc-btn cc-btn-secundario" onClick={copiar}>Copiar lista</button>
+          <button className="cc-btn cc-btn-secundario" onClick={guardarNaDespensa}>Guardar pegos na despensa</button>
+          <button className="cc-btn cc-btn-secundario" onClick={() => { const n = noCarrinho.length; setCompras((l) => l.filter((i) => !i.ok)); avisar(n ? `${n} item(ns) tirado(s)` : "Nenhum item marcado"); }}>Tirar itens já pegos</button>
+          <button className="cc-btn cc-btn-secundario cc-btn-perigo" onClick={() => { if (compras.length && window.confirm("Apagar a lista de compras inteira?")) setCompras([]); }}>Apagar lista</button>
+        </div>
+      </>)}
+
+      {sub === "despensa" && (<>
+        <form className="cp-form" onSubmit={enviarDesp}>
+          <input className="cp-input" value={dNome} onChange={(e) => setDNome(e.target.value)} placeholder="O que tem em casa? Ex.: leite" />
+          <div className="cp-linha">
+            <div className="cp-cx"><span className="cp-rot fechado">Fechados</span><Contador valor={dF} inteiro tom="fechado" rotulo="fechados" onChange={setDF} /></div>
+            <div className="cp-cx"><span className="cp-rot aberto">Abertos</span><Contador valor={dA} inteiro tom="aberto" rotulo="abertos" onChange={setDA} /></div>
+          </div>
+          <button type="submit" className="cc-btn cc-btn-primario" disabled={!dNome.trim()}><Icon nome="plus" size={15} /> Adicionar</button>
+        </form>
+        <input className="cc-busca-input" style={{ marginTop: 14 }} value={buscaD} onChange={(e) => setBuscaD(e.target.value)} placeholder="Procurar na despensa…" />
+        <div className="cc-secao-topo cp-titulo"><h2>Na despensa</h2><span className="cp-conta">{despensa.length || ""}</span></div>
+        {!despVisivel.length && <div className="cc-vazio"><p className="cc-vazio-sub">{despensa.length ? "Nada encontrado." : "Sua despensa está vazia. Adicione o que tem em casa."}</p></div>}
+        {despVisivel.map((d) => {
+          const total = d.f + d.a;
+          return (
+            <article key={d.id} className={`cp-item ${total === 0 ? "acabou" : ""}`}>
+              <div className="cp-linha">
+                <span className="cp-nome">{d.nome}</span>
+                <span className={`cc-status ${total === 0 ? "cc-status-atrasado" : "cc-status-pago"}`}>{total === 0 ? "ACABOU" : `TOTAL ${total}`}</span>
+                <button className="cc-icon-btn cp-x" aria-label={`Remover ${d.nome}`} onClick={() => setDespensa((l) => l.filter((x) => x.id !== d.id))}><Icon nome="trash" size={16} /></button>
+              </div>
+              <div className="cp-linha">
+                <div className="cp-cx"><span className="cp-rot fechado">Fechados</span><Contador valor={d.f} inteiro tom="fechado" rotulo={`fechados de ${d.nome}`} onChange={(v) => mudarDesp(d.nome, () => ({ f: v }))} /></div>
+                <div className="cp-cx"><span className="cp-rot aberto">Abertos</span><Contador valor={d.a} inteiro tom="aberto" rotulo={`abertos de ${d.nome}`} onChange={(v) => mudarDesp(d.nome, () => ({ a: v }))} /></div>
+              </div>
+              <div className="cp-linha cp-fim">
+                {d.f > 0 && <button className="cc-btn cp-abrir" onClick={() => abrirUm(d.nome)}>Abri um</button>}
+                <button className="cc-btn cp-comprar" onClick={() => { addLista(d.nome, 1, "un"); avisar(`${d.nome} foi pra lista`); }}><Icon nome="plus" size={14} /> Lista</button>
+              </div>
+            </article>
+          );
+        })}
+        <div className="cp-acoes">
+          <button className="cc-btn cc-btn-secundario" onClick={mandarAcabados}>Mandar os que acabaram pra lista</button>
+          <button className="cc-btn cc-btn-secundario cc-btn-perigo" onClick={() => { if (despensa.length && window.confirm("Apagar a despensa inteira?")) setDespensa([]); }}>Apagar despensa</button>
+        </div>
+      </>)}
+
+      {sub === "essenciais" && (<>
+        <section className="cc-resumo-card">
+          <p className="cc-resumo-rotulo">Essenciais completos em casa</p>
+          <p className="cc-resumo-valor">{completos} de {essenciais.length}</p>
+          <div className="cp-barra"><i style={{ width: `${essenciais.length ? Math.round((completos / essenciais.length) * 100) : 0}%` }} /></div>
+          <button className="cc-btn cc-btn-primario" style={{ width: "100%", marginTop: 12 }} onClick={mandarFaltando}>Mandar tudo que falta pra lista</button>
+        </section>
+
+        <div className="cp-filtros">
+          {[["todos", "Todos"], ["comprar", "Comprar"], ["lista", "Na lista"], ["ok", "Completos"]].map(([id, nome]) => (
+            <button key={id} className={`cp-filtro ${id} ${filtroE === id ? "ativo" : ""}`} onClick={() => setFiltroE(id)}>{nome} <span>{contFiltro[id]}</span></button>
+          ))}
+        </div>
+
+        {!essVisivel.length && <div className="cc-vazio"><p className="cc-vazio-sub">{essenciais.length ? "Nenhum item neste filtro." : "Nenhum essencial. Adicione abaixo ou restaure a cesta básica."}</p></div>}
+        {essVisivel.map((e) => {
+          const d = achaDesp(e.nome); const f = d ? d.f : 0; const a = d ? d.a : 0; const c = f + a;
+          const fl = falta(e); const st = estado(e); const l = naLista(e.nome);
+          const pct = e.q ? Math.min(100, Math.round((c / e.q) * 100)) : 100;
+          return (
+            <article key={e.id} className={`cp-item cp-ess ${st}`}>
+              <div className="cp-linha">
+                <span className="cp-nome">{e.nome}{e.emb && <small className="cp-emb">{e.emb}</small>}</span>
+                <span className={`cc-status ${st === "ok" ? "cc-status-pago" : st === "lista" ? "cc-status-pendente" : "cc-status-atrasado"}`}>
+                  {st === "ok" ? "NÃO PRECISA COMPRAR" : st === "lista" ? `NA LISTA (${fmtQ(l.q)} ${e.un})` : `COMPRAR ${fmtQ(fl)} ${e.un}`}
+                </span>
+              </div>
+              <div className="cp-barra fina"><i className={fl && c ? "parcial" : ""} style={{ width: `${pct}%` }} /></div>
+              <div className="cp-linha">
+                <div className="cp-cx"><span className="cp-rot fechado">Fechados em casa</span><Contador valor={f} inteiro tom="fechado" rotulo={`fechados de ${e.nome}`} onChange={(v) => mudarDesp(e.nome, () => ({ f: v }))} /></div>
+                <div className="cp-cx"><span className="cp-rot aberto">Abertos em casa</span><Contador valor={a} inteiro tom="aberto" rotulo={`abertos de ${e.nome}`} onChange={(v) => mudarDesp(e.nome, () => ({ a: v }))} /></div>
+                <div className="cp-cx"><span className="cp-rot">Tem que ter</span><Contador valor={e.q} inteiro rotulo={`meta de ${e.nome}`} onChange={(v) => setEssenciais((list) => list.map((x) => (x.id === e.id ? { ...x, q: v } : x)))} /></div>
+              </div>
+              <div className="cp-linha cp-fim">
+                {f > 0 && <button className="cc-btn cp-abrir" onClick={() => abrirUm(e.nome)}>Abri um</button>}
+                {st === "comprar" && <button className="cc-btn cp-comprar" onClick={() => { setCompras((list) => garantirNaLista(list, e.nome, fl, e.un)); avisar(`${fmtQ(fl)} ${e.un} de ${e.nome} na lista`); }}><Icon nome="plus" size={14} /> Lista</button>}
+                <button className="cc-icon-btn cp-x" aria-label={`Remover ${e.nome} dos essenciais`} onClick={() => setEssenciais((list) => list.filter((x) => x.id !== e.id))}><Icon nome="trash" size={16} /></button>
+              </div>
+            </article>
+          );
+        })}
+
+        <form className="cp-form" style={{ marginTop: 14 }} onSubmit={enviarEss}>
+          <div className="cp-linha">
+            <input className="cp-input" value={eNome} onChange={(ev) => setENome(ev.target.value)} placeholder="Outro item que não pode faltar" />
+            <input className="cp-input" value={eEmb} onChange={(ev) => setEEmb(ev.target.value)} placeholder="Embalagem (opcional)" />
+          </div>
+          <div className="cp-linha">
+            <span className="cp-rot">Ter em casa</span>
+            <Contador valor={eQ} inteiro rotulo="quanto ter" onChange={setEQ} />
+            <select className="cp-select" value={eUn} onChange={(ev) => setEUn(ev.target.value)} aria-label="Unidade">{UNIDADES.map((u) => <option key={u}>{u}</option>)}</select>
+          </div>
+          <button type="submit" className="cc-btn cc-btn-primario" disabled={!eNome.trim()}><Icon nome="plus" size={15} /> Adicionar essencial</button>
+        </form>
+        <div className="cc-mais-dica">Já vem com a cesta básica para 4 adultos por mês (base aproximada: cesta do DIEESE para o Sudeste × 4, arredondada para embalagens comuns). Fechados e abertos são os mesmos da aba Despensa. Itens abertos contam como "em casa".</div>
+        <div className="cp-acoes">
+          <button className="cc-btn cc-btn-secundario" onClick={() => { if (window.confirm("Voltar os essenciais para a cesta básica? Itens que você adicionou serão apagados.")) setEssenciais(cestaPadrao()); }}>Restaurar cesta básica</button>
+          <button className="cc-btn cc-btn-secundario cc-btn-perigo" onClick={() => { if (essenciais.length && window.confirm("Apagar todos os essenciais?")) setEssenciais([]); }}>Apagar essenciais</button>
+        </div>
+      </>)}
+    </section>
   );
 }
 
