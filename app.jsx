@@ -30,6 +30,10 @@ function Icon({ nome, size = 18 }) {
     home: <><path d="M3 11.5 12 4l9 7.5" {...p} /><path d="M5 10.5v10.5h14V10.5" {...p} /></>,
     shield: <><path d="M12 3l8 4v5c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7Z" {...p} /><line x1="12" y1="8" x2="12" y2="13" {...p} /><circle cx="12" cy="16" r="0.9" fill="currentColor" stroke="none" /></>,
     cart: <><circle cx="9" cy="20" r="1.4" fill="currentColor" stroke="none" /><circle cx="18" cy="20" r="1.4" fill="currentColor" stroke="none" /><path d="M2 3h3l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h8.8a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2" {...p} /></>,
+    lock: <><rect x="4" y="11" width="16" height="10" rx="2" {...p} /><path d="M8 11V7a4 4 0 0 1 8 0v4" {...p} /></>,
+    eye: <><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" {...p} /><circle cx="12" cy="12" r="3" {...p} /></>,
+    eyeOff: <><path d="M3 3l18 18" {...p} /><path d="M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.7 8.5 2 12 2 12s3.6 7 10 7a9.8 9.8 0 0 0 5.4-1.6" {...p} /><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" {...p} /></>,
+    copy: <><rect x="9" y="9" width="12" height="12" rx="2" {...p} /><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" {...p} /></>,
     loader: <circle cx="12" cy="12" r="9" strokeDasharray="42 14" {...p} />,
   };
   return <svg width={size} height={size} viewBox="0 0 24 24">{mapa[nome]}</svg>;
@@ -241,7 +245,7 @@ function ControleCasa() {
         </button>
       </header>
 
-      {tab !== "compras" && <div className="cc-mes-nav">
+      {tab !== "compras" && tab !== "senhas" && <div className="cc-mes-nav">
         <button aria-label="Mês anterior" onClick={() => mudarMes(-1)}><Icon nome="chevronLeft" size={20} /></button>
         <button className="cc-mes-pill" onClick={() => setPickerMes(true)}>
           <Icon nome="calendar" size={14} /><span>{MESES[cursor.m].toUpperCase()} {cursor.y}</span>
@@ -278,6 +282,7 @@ function ControleCasa() {
         )}
         {tab === "relatorios" && <TabRelatorios serieMeses={ultimosSeisMeses} itensDoMes={itensDoMes} cursor={cursor} />}
         {tab === "categorias" && <TabCategorias itensDoMes={itensDoMes} onAbrirCategoria={abrirNovoNaCategoria} />}
+        {tab === "senhas" && <TabSenhas avisar={setToast} />}
         {tab === "mais" && <TabMais tema={tema} setTema={setTema} onLimpar={limparDados} totalContas={bills.length + avulsas.length} />}
         <div style={{ height: 90 }} />
       </main>
@@ -292,6 +297,7 @@ function ControleCasa() {
         <TabBtn ativo={tab === "calendario"} onClick={() => setTab("calendario")} nome="calendar" label="Calendário" />
         <TabBtn ativo={tab === "relatorios"} onClick={() => setTab("relatorios")} nome="bars" label="Relatórios" />
         <TabBtn ativo={tab === "categorias"} onClick={() => setTab("categorias")} nome="tag" label="Categorias" />
+        <TabBtn ativo={tab === "senhas"} onClick={() => setTab("senhas")} nome="lock" label="Senhas" />
         <TabBtn ativo={tab === "mais"} onClick={() => setTab("mais")} nome="dots" label="Mais" />
       </nav>
 
@@ -301,7 +307,7 @@ function ControleCasa() {
             <div className="cc-brand" style={{ marginBottom: 18 }}>
               <span className="cc-brand-icone"><Icon nome="home" size={16} /></span><span>CONTROLE CASA</span>
             </div>
-            {[["inicio", "home", "Início"], ["compras", "cart", "Compras"], ["calendario", "calendar", "Calendário"], ["relatorios", "bars", "Relatórios"], ["categorias", "tag", "Categorias"], ["mais", "dots", "Mais"]].map(([id, icone, label]) => (
+            {[["inicio", "home", "Início"], ["compras", "cart", "Compras"], ["calendario", "calendar", "Calendário"], ["relatorios", "bars", "Relatórios"], ["categorias", "tag", "Categorias"], ["senhas", "lock", "Senhas"], ["mais", "dots", "Mais"]].map(([id, icone, label]) => (
               <button key={id} className={`cc-drawer-item ${tab === id ? "ativo" : ""}`} onClick={() => { setTab(id); setDrawerAberto(false); }}>
                 <Icon nome={icone} size={18} /> {label}
               </button>
@@ -892,6 +898,279 @@ function TabCategorias({ itensDoMes, onAbrirCategoria }) {
         </button>
       ))}
     </section>
+  );
+}
+
+/* ---------- Senhas: cofre criptografado, guardado só neste aparelho ---------- */
+const COFRE_KEY = "controle-casa:cofre";
+const COFRE_ITER = 310000;
+const BLOQUEIO_MS = 3 * 60 * 1000; // bloqueia sozinho depois de 3 min sem mexer
+const paraB64 = (buf) => { const b = new Uint8Array(buf); let s = ""; for (let i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s); };
+const deB64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+
+async function derivarChave(senha, sal, iter) {
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(senha), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({ name: "PBKDF2", salt: sal, iterations: iter, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+}
+async function trancarCofre(chave, sal, iter, itens) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const dados = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, chave, new TextEncoder().encode(JSON.stringify(itens)));
+  return { v: 1, iter, sal: paraB64(sal), iv: paraB64(iv), dados: paraB64(dados) };
+}
+async function abrirCofre(senha, cofre) {
+  const sal = deB64(cofre.sal);
+  const chave = await derivarChave(senha, sal, cofre.iter);
+  const txt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: deB64(cofre.iv) }, chave, deB64(cofre.dados));
+  return { chave, sal, itens: JSON.parse(new TextDecoder().decode(txt)) };
+}
+function gerarSenha(tam = 14) {
+  const letras = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*?";
+  const r = crypto.getRandomValues(new Uint32Array(tam));
+  return Array.from(r, (n) => letras[n % letras.length]).join("");
+}
+
+function TabSenhas({ avisar }) {
+  const [cofre, setCofre] = useState(() => storage.get(COFRE_KEY));
+  const [sessao, setSessao] = useState(null); // { chave, sal, iter } quando desbloqueado
+  const [itens, setItens] = useState([]);
+  const [visiveis, setVisiveis] = useState({});
+  const [busca, setBusca] = useState("");
+  const [sheet, setSheet] = useState(null);
+  const [ocupado, setOcupado] = useState(false);
+  const [erro, setErro] = useState("");
+  const [s1, setS1] = useState(""); const [s2, setS2] = useState("");
+  const arquivoRef = useRef(null);
+
+  const bloquear = useCallback(() => { setSessao(null); setItens([]); setVisiveis({}); setSheet(null); setS1(""); setS2(""); }, []);
+
+  // bloqueia ao sair do app e depois de um tempo parado
+  useEffect(() => {
+    if (!sessao) return;
+    let t = setTimeout(bloquear, BLOQUEIO_MS);
+    const mexeu = () => { clearTimeout(t); t = setTimeout(bloquear, BLOQUEIO_MS); };
+    const sumiu = () => { if (document.hidden) bloquear(); };
+    ["pointerdown", "keydown", "scroll"].forEach((e) => window.addEventListener(e, mexeu, true));
+    document.addEventListener("visibilitychange", sumiu);
+    return () => {
+      clearTimeout(t);
+      ["pointerdown", "keydown", "scroll"].forEach((e) => window.removeEventListener(e, mexeu, true));
+      document.removeEventListener("visibilitychange", sumiu);
+    };
+  }, [sessao, bloquear]);
+
+  const salvar = async (novos, s = sessao) => {
+    const c = await trancarCofre(s.chave, s.sal, s.iter, novos);
+    storage.set(COFRE_KEY, c); setCofre(c); setItens(novos);
+  };
+
+  if (!window.crypto || !crypto.subtle) {
+    return <section className="cc-secao"><h2>Senhas</h2><div className="cc-mais-dica">Este navegador não tem a proteção necessária. Abra o app pelo endereço https:// do GitHub Pages.</div></section>;
+  }
+
+  /* ----- primeira vez: criar a senha de acesso ----- */
+  if (!cofre) {
+    const criar = async (e) => {
+      e.preventDefault(); setErro("");
+      if (s1.length < 4) return setErro("Use pelo menos 4 caracteres.");
+      if (s1 !== s2) return setErro("As duas senhas não estão iguais.");
+      setOcupado(true);
+      try {
+        const sal = crypto.getRandomValues(new Uint8Array(16));
+        const chave = await derivarChave(s1, sal, COFRE_ITER);
+        const s = { chave, sal, iter: COFRE_ITER };
+        await salvar([], s); setSessao(s); setS1(""); setS2(""); avisar("Cofre criado");
+      } catch (err) { setErro("Não deu para criar o cofre."); }
+      setOcupado(false);
+    };
+    return (
+      <section className="cc-secao">
+        <div className="cs-cadeado"><Icon nome="lock" size={30} /></div>
+        <h2 style={{ textAlign: "center" }}>Crie sua senha de acesso</h2>
+        <form className="cc-form" onSubmit={criar}>
+          <div className="cc-campo"><label htmlFor="cs1">Senha de acesso</label><input id="cs1" type="password" autoComplete="new-password" value={s1} onChange={(e) => setS1(e.target.value)} /></div>
+          <div className="cc-campo"><label htmlFor="cs2">Repita a senha</label><input id="cs2" type="password" autoComplete="new-password" value={s2} onChange={(e) => setS2(e.target.value)} /></div>
+          {erro && <div className="cs-erro">{erro}</div>}
+          <button type="submit" className="cc-btn cc-btn-primario" style={{ width: "100%", marginTop: 6 }} disabled={ocupado}>{ocupado ? "Criando…" : "Criar cofre"}</button>
+        </form>
+        <div className="cc-mais-dica">Pode ser a mesma senha ou PIN que você usa no tablet — é só digitar ela aqui. <b>Se esquecer essa senha, não tem como recuperar</b> as senhas guardadas.</div>
+      </section>
+    );
+  }
+
+  /* ----- bloqueado: pedir a senha ----- */
+  if (!sessao) {
+    const entrar = async (e) => {
+      e.preventDefault(); if (!s1) return; setErro(""); setOcupado(true);
+      try {
+        const r = await abrirCofre(s1, cofre);
+        setSessao({ chave: r.chave, sal: r.sal, iter: cofre.iter }); setItens(r.itens); setS1("");
+      } catch (err) { setErro("Senha errada."); setS1(""); }
+      setOcupado(false);
+    };
+    return (
+      <section className="cc-secao">
+        <div className="cs-cadeado"><Icon nome="lock" size={30} /></div>
+        <h2 style={{ textAlign: "center" }}>Senhas bloqueadas</h2>
+        <form className="cc-form" onSubmit={entrar}>
+          <div className="cc-campo"><label htmlFor="csE">Senha de acesso</label><input id="csE" type="password" autoComplete="current-password" autoFocus value={s1} onChange={(e) => setS1(e.target.value)} /></div>
+          {erro && <div className="cs-erro">{erro}</div>}
+          <button type="submit" className="cc-btn cc-btn-primario" style={{ width: "100%", marginTop: 6 }} disabled={ocupado || !s1}>{ocupado ? "Abrindo…" : "Desbloquear"}</button>
+        </form>
+      </section>
+    );
+  }
+
+  /* ----- desbloqueado ----- */
+  const copiar = async (txt, oque) => {
+    try { await navigator.clipboard.writeText(txt); avisar(`${oque} copiado`); } catch (e) { avisar("Não deu para copiar"); }
+  };
+  const salvarItem = async (f) => {
+    const novos = sheet.item ? itens.map((i) => (i.id === sheet.item.id ? { ...i, ...f } : i)) : [...itens, { id: uid(), ...f }];
+    novos.sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+    await salvar(novos); setSheet(null); avisar("Salvo");
+  };
+  const excluir = async (it) => {
+    if (!window.confirm(`Apagar a senha de "${it.nome}"?`)) return;
+    await salvar(itens.filter((i) => i.id !== it.id)); avisar("Apagada");
+  };
+  const exportar = () => {
+    const blob = new Blob([JSON.stringify({ app: "controle-casa-senhas", ...cofre })], { type: "application/json" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `senhas-backup-${hojeLocal()}.json`;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    avisar("Cópia baixada (protegida pela sua senha)");
+  };
+  const importar = (e) => {
+    const arq = e.target.files && e.target.files[0]; e.target.value = ""; if (!arq) return;
+    const leitor = new FileReader();
+    leitor.onload = () => {
+      try {
+        const c = JSON.parse(leitor.result);
+        if (c.app !== "controle-casa-senhas" || !c.dados) throw new Error();
+        if (!window.confirm("Trocar as senhas deste aparelho pelas da cópia? Para abrir, vai pedir a senha de acesso da cópia.")) return;
+        const { app, ...resto } = c; storage.set(COFRE_KEY, resto); setCofre(resto); bloquear();
+      } catch (err) { avisar("Arquivo inválido"); }
+    };
+    leitor.readAsText(arq);
+  };
+
+  const q = chaveNome(busca);
+  const lista = q ? itens.filter((i) => chaveNome(`${i.nome} ${i.usuario} ${i.obs || ""}`).includes(q)) : itens;
+
+  return (
+    <section className="cc-secao">
+      <div className="cc-secao-topo">
+        <h2>Senhas</h2>
+        <button className="cc-btn" onClick={bloquear}><Icon nome="lock" size={15} /> Bloquear</button>
+      </div>
+      {itens.length > 3 && <div className="cc-campo" style={{ marginBottom: 12 }}><input placeholder="Buscar…" value={busca} onChange={(e) => setBusca(e.target.value)} /></div>}
+
+      {!itens.length && <div className="cc-vazio"><p>Nenhuma senha guardada ainda.</p><p className="cc-vazio-sub">Toque em "Adicionar senha".</p></div>}
+      {itens.length > 0 && !lista.length && <div className="cc-vazio"><p className="cc-vazio-sub">Nada encontrado.</p></div>}
+
+      {lista.map((it) => {
+        const ver = !!visiveis[it.id];
+        return (
+          <div key={it.id} className="cc-card cs-item">
+            <div className="cs-item-topo">
+              <strong className="cc-card-titulo">{it.nome}</strong>
+              <div className="cs-acoes">
+                <button className="cs-mini" aria-label="Editar" onClick={() => setSheet({ item: it })}><Icon nome="pencil" size={15} /></button>
+                <button className="cs-mini perigo" aria-label="Apagar" onClick={() => excluir(it)}><Icon nome="trash" size={15} /></button>
+              </div>
+            </div>
+            {it.usuario && <div className="cs-linha">
+              <span className="cs-rotulo">E-mail</span><span className="cs-valor">{it.usuario}</span>
+              <button className="cs-mini" aria-label="Copiar e-mail" onClick={() => copiar(it.usuario, "E-mail")}><Icon nome="copy" size={15} /></button>
+            </div>}
+            <div className="cs-linha">
+              <span className="cs-rotulo">Senha</span><span className="cs-valor cs-mono">{ver ? it.senha : "••••••••"}</span>
+              <button className="cs-mini" aria-label={ver ? "Esconder senha" : "Mostrar senha"} onClick={() => setVisiveis((v) => ({ ...v, [it.id]: !ver }))}><Icon nome={ver ? "eyeOff" : "eye"} size={15} /></button>
+              <button className="cs-mini" aria-label="Copiar senha" onClick={() => copiar(it.senha, "Senha")}><Icon nome="copy" size={15} /></button>
+            </div>
+            {it.obs && <div className="cs-obs">{it.obs}</div>}
+          </div>
+        );
+      })}
+
+      <button className="cc-btn cc-btn-primario" style={{ width: "100%", marginTop: 6 }} onClick={() => setSheet({})}><Icon nome="plus" size={16} /> Adicionar senha</button>
+
+      <div className="cs-extras">
+        <button className="cc-btn" onClick={() => setSheet({ trocar: true })}><Icon nome="lock" size={14} /> Trocar senha de acesso</button>
+        <button className="cc-btn" onClick={exportar}>Baixar cópia de segurança</button>
+        <button className="cc-btn" onClick={() => arquivoRef.current && arquivoRef.current.click()}>Restaurar cópia</button>
+        <input ref={arquivoRef} type="file" accept=".json,application/json" style={{ display: "none" }} onChange={importar} />
+      </div>
+      <div className="cc-mais-dica">As senhas ficam só neste tablet, trancadas com a sua senha de acesso (nada vai pro GitHub). Bloqueia sozinho quando você sai do app ou fica 3 minutos sem mexer. Se limpar os dados do navegador, elas somem — por isso baixe a cópia de segurança de vez em quando.</div>
+
+      {sheet && (
+        <Sheet onClose={() => setSheet(null)}>
+          {sheet.trocar
+            ? <FormTrocarSenha cofre={cofre} onSalvar={async (nova) => {
+                const sal = crypto.getRandomValues(new Uint8Array(16));
+                const chave = await derivarChave(nova, sal, COFRE_ITER);
+                const s = { chave, sal, iter: COFRE_ITER };
+                await salvar(itens, s); setSessao(s); setSheet(null); avisar("Senha de acesso trocada");
+              }} onCancelar={() => setSheet(null)} />
+            : <FormSenha inicial={sheet.item} onSalvar={salvarItem} onCancelar={() => setSheet(null)} />}
+        </Sheet>
+      )}
+    </section>
+  );
+}
+
+function FormSenha({ inicial, onSalvar, onCancelar }) {
+  const [nome, setNome] = useState(inicial ? inicial.nome : "");
+  const [usuario, setUsuario] = useState(inicial ? inicial.usuario : "");
+  const [senha, setSenha] = useState(inicial ? inicial.senha : "");
+  const [obs, setObs] = useState((inicial && inicial.obs) || "");
+  const [ver, setVer] = useState(false);
+  const valido = nome.trim() && senha;
+  return (
+    <form className="cc-form" onSubmit={(e) => { e.preventDefault(); if (valido) onSalvar({ nome: nome.trim(), usuario: usuario.trim(), senha, obs: obs.trim() }); }}>
+      <h2 className="cc-sheet-titulo">{inicial ? "Editar senha" : "Nova senha"}</h2>
+      <div className="cc-campo"><label htmlFor="fsN">Nome (site ou app)</label><input id="fsN" value={nome} onChange={(e) => setNome(e.target.value)} placeholder="Ex.: Gmail, Nubank, Netflix" autoComplete="off" /></div>
+      <div className="cc-campo"><label htmlFor="fsU">E-mail ou usuário</label><input id="fsU" value={usuario} onChange={(e) => setUsuario(e.target.value)} autoComplete="off" autoCapitalize="none" /></div>
+      <div className="cc-campo">
+        <label htmlFor="fsS">Senha</label>
+        <div className="cs-senha-campo">
+          <input id="fsS" type={ver ? "text" : "password"} value={senha} onChange={(e) => setSenha(e.target.value)} autoComplete="new-password" autoCapitalize="none" />
+          <button type="button" className="cs-mini" aria-label={ver ? "Esconder" : "Mostrar"} onClick={() => setVer((v) => !v)}><Icon nome={ver ? "eyeOff" : "eye"} size={16} /></button>
+        </div>
+        <button type="button" className="cs-gerar" onClick={() => { setSenha(gerarSenha()); setVer(true); }}>Gerar senha forte</button>
+      </div>
+      <div className="cc-campo"><label htmlFor="fsO">Observação (opcional)</label><input id="fsO" value={obs} onChange={(e) => setObs(e.target.value)} autoComplete="off" /></div>
+      <div className="cc-sheet-acoes">
+        <button type="button" className="cc-btn cc-btn-secundario" onClick={onCancelar}>Cancelar</button>
+        <button type="submit" className="cc-btn cc-btn-primario" disabled={!valido}>Salvar</button>
+      </div>
+    </form>
+  );
+}
+
+function FormTrocarSenha({ cofre, onSalvar, onCancelar }) {
+  const [atual, setAtual] = useState(""); const [nova, setNova] = useState(""); const [rep, setRep] = useState("");
+  const [erro, setErro] = useState(""); const [ocupado, setOcupado] = useState(false);
+  const enviar = async (e) => {
+    e.preventDefault(); setErro("");
+    if (nova.length < 4) return setErro("A nova senha precisa ter pelo menos 4 caracteres.");
+    if (nova !== rep) return setErro("As novas senhas não estão iguais.");
+    setOcupado(true);
+    try { await abrirCofre(atual, cofre); } catch (err) { setOcupado(false); return setErro("A senha atual está errada."); }
+    try { await onSalvar(nova); } catch (err) { setErro("Não deu para trocar."); }
+    setOcupado(false);
+  };
+  return (
+    <form className="cc-form" onSubmit={enviar}>
+      <h2 className="cc-sheet-titulo">Trocar senha de acesso</h2>
+      <div className="cc-campo"><label htmlFor="ftA">Senha atual</label><input id="ftA" type="password" value={atual} onChange={(e) => setAtual(e.target.value)} /></div>
+      <div className="cc-campo"><label htmlFor="ftN">Nova senha</label><input id="ftN" type="password" autoComplete="new-password" value={nova} onChange={(e) => setNova(e.target.value)} /></div>
+      <div className="cc-campo"><label htmlFor="ftR">Repita a nova senha</label><input id="ftR" type="password" autoComplete="new-password" value={rep} onChange={(e) => setRep(e.target.value)} /></div>
+      {erro && <div className="cs-erro">{erro}</div>}
+      <div className="cc-sheet-acoes">
+        <button type="button" className="cc-btn cc-btn-secundario" onClick={onCancelar}>Cancelar</button>
+        <button type="submit" className="cc-btn cc-btn-primario" disabled={ocupado}>{ocupado ? "Trocando…" : "Trocar"}</button>
+      </div>
+    </form>
   );
 }
 

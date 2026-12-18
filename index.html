@@ -259,6 +259,22 @@
   .cc-tab-btn{ min-width:0; }
   .cp-form > .cp-input{ flex:none; }
   .cp-ess .cp-qtd button{ width:32px; } .cp-ess .cp-qtd input{ width:38px; }
+  /* Senhas */
+  .cs-cadeado{ width:64px; height:64px; margin:18px auto 10px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:var(--card); border:1px solid var(--line); color:var(--accent); }
+  .cs-erro{ color:var(--danger); font-size:13px; margin:2px 0 4px; }
+  .cs-item{ padding:12px; }
+  .cs-item-topo{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px; }
+  .cs-acoes{ display:flex; gap:4px; }
+  .cs-linha{ display:flex; align-items:center; gap:8px; padding:5px 0; border-top:1px dashed var(--line); }
+  .cs-rotulo{ font-size:11.5px; color:var(--ink-dim); width:46px; flex-shrink:0; }
+  .cs-valor{ flex:1; min-width:0; font-size:14px; overflow-wrap:anywhere; }
+  .cs-mono{ font-family:"IBM Plex Mono",ui-monospace,monospace; letter-spacing:.5px; }
+  .cs-mini{ background:none; border:1px solid var(--line); border-radius:8px; color:var(--ink-dim); padding:7px; display:inline-flex; cursor:pointer; flex-shrink:0; }
+  .cs-mini:active{ transform:scale(0.94); } .cs-mini.perigo{ color:var(--danger); }
+  .cs-obs{ font-size:12.5px; color:var(--ink-dim); padding-top:6px; border-top:1px dashed var(--line); }
+  .cs-senha-campo{ display:flex; gap:6px; align-items:center; } .cs-senha-campo input{ flex:1; min-width:0; }
+  .cs-gerar{ align-self:flex-start; background:none; border:none; color:var(--accent); font-family:inherit; font-size:12.5px; font-weight:600; padding:2px 0; cursor:pointer; }
+  .cs-extras{ display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; } .cs-extras .cc-btn{ flex:1 1 45%; justify-content:center; }
 </style>
 </head>
 <body>

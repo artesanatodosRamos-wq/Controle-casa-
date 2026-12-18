@@ -6,6 +6,8 @@ const {
   useCallback,
   useRef
 } = React;
+
+/* ---------- Ícone genérico (substitui a biblioteca lucide-react para funcionar offline/sem build) ---------- */
 function Icon({
   nome,
   size = 18
@@ -18,45 +20,45 @@ function Icon({
     strokeLinejoin: "round"
   };
   const mapa = {
-    chevronLeft: React.createElement("polyline", {
+    chevronLeft: /*#__PURE__*/React.createElement("polyline", {
       points: "15 6 9 12 15 18",
       ...p
     }),
-    chevronRight: React.createElement("polyline", {
+    chevronRight: /*#__PURE__*/React.createElement("polyline", {
       points: "9 6 15 12 9 18",
       ...p
     }),
-    chevronDown: React.createElement("polyline", {
+    chevronDown: /*#__PURE__*/React.createElement("polyline", {
       points: "6 9 12 15 18 9",
       ...p
     }),
-    plus: React.createElement(React.Fragment, null, React.createElement("line", {
+    plus: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("line", {
       x1: "12",
       y1: "5",
       x2: "12",
       y2: "19",
       ...p
-    }), React.createElement("line", {
+    }), /*#__PURE__*/React.createElement("line", {
       x1: "5",
       y1: "12",
       x2: "19",
       y2: "12",
       ...p
     })),
-    check: React.createElement("polyline", {
+    check: /*#__PURE__*/React.createElement("polyline", {
       points: "20 6 9 17 4 12",
       ...p
     }),
-    moon: React.createElement("path", {
+    moon: /*#__PURE__*/React.createElement("path", {
       d: "M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z",
       ...p
     }),
-    sun: React.createElement(React.Fragment, null, React.createElement("circle", {
+    sun: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("circle", {
       cx: "12",
       cy: "12",
       r: "4",
       ...p
-    }), [0, 45, 90, 135, 180, 225, 270, 315].map(a => React.createElement("line", {
+    }), [0, 45, 90, 135, 180, 225, 270, 315].map(a => /*#__PURE__*/React.createElement("line", {
       key: a,
       x1: "12",
       y1: "3",
@@ -65,95 +67,95 @@ function Icon({
       ...p,
       transform: `rotate(${a} 12 12)`
     }))),
-    search: React.createElement(React.Fragment, null, React.createElement("circle", {
+    search: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("circle", {
       cx: "11",
       cy: "11",
       r: "7",
       ...p
-    }), React.createElement("line", {
+    }), /*#__PURE__*/React.createElement("line", {
       x1: "21",
       y1: "21",
       x2: "16.65",
       y2: "16.65",
       ...p
     })),
-    menu: React.createElement(React.Fragment, null, React.createElement("line", {
+    menu: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("line", {
       x1: "4",
       y1: "6",
       x2: "20",
       y2: "6",
       ...p
-    }), React.createElement("line", {
+    }), /*#__PURE__*/React.createElement("line", {
       x1: "4",
       y1: "12",
       x2: "20",
       y2: "12",
       ...p
-    }), React.createElement("line", {
+    }), /*#__PURE__*/React.createElement("line", {
       x1: "4",
       y1: "18",
       x2: "20",
       y2: "18",
       ...p
     })),
-    trash: React.createElement(React.Fragment, null, React.createElement("polyline", {
+    trash: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("polyline", {
       points: "4 7 20 7",
       ...p
-    }), React.createElement("path", {
+    }), /*#__PURE__*/React.createElement("path", {
       d: "M6 7v13a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7",
       ...p
-    }), React.createElement("path", {
+    }), /*#__PURE__*/React.createElement("path", {
       d: "M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3",
       ...p
     })),
-    pencil: React.createElement(React.Fragment, null, React.createElement("path", {
+    pencil: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("path", {
       d: "M12 20h9",
       ...p
-    }), React.createElement("path", {
+    }), /*#__PURE__*/React.createElement("path", {
       d: "M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z",
       ...p
     })),
-    calendar: React.createElement(React.Fragment, null, React.createElement("rect", {
+    calendar: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("rect", {
       x: "3",
       y: "5",
       width: "18",
       height: "16",
       rx: "2",
       ...p
-    }), React.createElement("line", {
+    }), /*#__PURE__*/React.createElement("line", {
       x1: "16",
       y1: "3",
       x2: "16",
       y2: "7",
       ...p
-    }), React.createElement("line", {
+    }), /*#__PURE__*/React.createElement("line", {
       x1: "8",
       y1: "3",
       x2: "8",
       y2: "7",
       ...p
-    }), React.createElement("line", {
+    }), /*#__PURE__*/React.createElement("line", {
       x1: "3",
       y1: "10",
       x2: "21",
       y2: "10",
       ...p
     })),
-    bars: React.createElement(React.Fragment, null, React.createElement("line", {
+    bars: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("line", {
       x1: "6",
       y1: "20",
       x2: "6",
       y2: "12",
       ...p,
       strokeWidth: "3"
-    }), React.createElement("line", {
+    }), /*#__PURE__*/React.createElement("line", {
       x1: "12",
       y1: "20",
       x2: "12",
       y2: "6",
       ...p,
       strokeWidth: "3"
-    }), React.createElement("line", {
+    }), /*#__PURE__*/React.createElement("line", {
       x1: "18",
       y1: "20",
       x2: "18",
@@ -161,17 +163,17 @@ function Icon({
       ...p,
       strokeWidth: "3"
     })),
-    tag: React.createElement(React.Fragment, null, React.createElement("path", {
+    tag: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("path", {
       d: "M20.6 13.4 12 22l-9-9V3h10l7.6 10.4Z",
       ...p
-    }), React.createElement("circle", {
+    }), /*#__PURE__*/React.createElement("circle", {
       cx: "7.5",
       cy: "7.5",
       r: "1.2",
       fill: "currentColor",
       stroke: "none"
     })),
-    dots: React.createElement(React.Fragment, null, [5, 12, 19].map(x => React.createElement("circle", {
+    dots: /*#__PURE__*/React.createElement(React.Fragment, null, [5, 12, 19].map(x => /*#__PURE__*/React.createElement("circle", {
       key: x,
       cx: x,
       cy: "12",
@@ -179,91 +181,132 @@ function Icon({
       fill: "currentColor",
       stroke: "none"
     }))),
-    info: React.createElement(React.Fragment, null, React.createElement("circle", {
+    info: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("circle", {
       cx: "12",
       cy: "12",
       r: "9",
       ...p
-    }), React.createElement("line", {
+    }), /*#__PURE__*/React.createElement("line", {
       x1: "12",
       y1: "10.5",
       x2: "12",
       y2: "16",
       ...p
-    }), React.createElement("circle", {
+    }), /*#__PURE__*/React.createElement("circle", {
       cx: "12",
       cy: "7.3",
       r: "0.9",
       fill: "currentColor",
       stroke: "none"
     })),
-    alert: React.createElement(React.Fragment, null, React.createElement("circle", {
+    alert: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("circle", {
       cx: "12",
       cy: "12",
       r: "9",
       ...p
-    }), React.createElement("line", {
+    }), /*#__PURE__*/React.createElement("line", {
       x1: "12",
       y1: "7",
       x2: "12",
       y2: "13",
       ...p
-    }), React.createElement("circle", {
+    }), /*#__PURE__*/React.createElement("circle", {
       cx: "12",
       cy: "16.3",
       r: "0.9",
       fill: "currentColor",
       stroke: "none"
     })),
-    clock: React.createElement(React.Fragment, null, React.createElement("circle", {
+    clock: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("circle", {
       cx: "12",
       cy: "12",
       r: "9",
       ...p
-    }), React.createElement("polyline", {
+    }), /*#__PURE__*/React.createElement("polyline", {
       points: "12 7 12 12 15.5 14",
       ...p
     })),
-    home: React.createElement(React.Fragment, null, React.createElement("path", {
+    home: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("path", {
       d: "M3 11.5 12 4l9 7.5",
       ...p
-    }), React.createElement("path", {
+    }), /*#__PURE__*/React.createElement("path", {
       d: "M5 10.5v10.5h14V10.5",
       ...p
     })),
-    shield: React.createElement(React.Fragment, null, React.createElement("path", {
+    shield: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("path", {
       d: "M12 3l8 4v5c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7Z",
       ...p
-    }), React.createElement("line", {
+    }), /*#__PURE__*/React.createElement("line", {
       x1: "12",
       y1: "8",
       x2: "12",
       y2: "13",
       ...p
-    }), React.createElement("circle", {
+    }), /*#__PURE__*/React.createElement("circle", {
       cx: "12",
       cy: "16",
       r: "0.9",
       fill: "currentColor",
       stroke: "none"
     })),
-    cart: React.createElement(React.Fragment, null, React.createElement("circle", {
+    cart: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("circle", {
       cx: "9",
       cy: "20",
       r: "1.4",
       fill: "currentColor",
       stroke: "none"
-    }), React.createElement("circle", {
+    }), /*#__PURE__*/React.createElement("circle", {
       cx: "18",
       cy: "20",
       r: "1.4",
       fill: "currentColor",
       stroke: "none"
-    }), React.createElement("path", {
+    }), /*#__PURE__*/React.createElement("path", {
       d: "M2 3h3l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h8.8a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2",
       ...p
     })),
-    loader: React.createElement("circle", {
+    lock: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("rect", {
+      x: "4",
+      y: "11",
+      width: "16",
+      height: "10",
+      rx: "2",
+      ...p
+    }), /*#__PURE__*/React.createElement("path", {
+      d: "M8 11V7a4 4 0 0 1 8 0v4",
+      ...p
+    })),
+    eye: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("path", {
+      d: "M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z",
+      ...p
+    }), /*#__PURE__*/React.createElement("circle", {
+      cx: "12",
+      cy: "12",
+      r: "3",
+      ...p
+    })),
+    eyeOff: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("path", {
+      d: "M3 3l18 18",
+      ...p
+    }), /*#__PURE__*/React.createElement("path", {
+      d: "M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.7 8.5 2 12 2 12s3.6 7 10 7a9.8 9.8 0 0 0 5.4-1.6",
+      ...p
+    }), /*#__PURE__*/React.createElement("path", {
+      d: "M9.9 9.9a3 3 0 0 0 4.2 4.2",
+      ...p
+    })),
+    copy: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("rect", {
+      x: "9",
+      y: "9",
+      width: "12",
+      height: "12",
+      rx: "2",
+      ...p
+    }), /*#__PURE__*/React.createElement("path", {
+      d: "M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1",
+      ...p
+    })),
+    loader: /*#__PURE__*/React.createElement("circle", {
       cx: "12",
       cy: "12",
       r: "9",
@@ -271,12 +314,14 @@ function Icon({
       ...p
     })
   };
-  return React.createElement("svg", {
+  return /*#__PURE__*/React.createElement("svg", {
     width: size,
     height: size,
     viewBox: "0 0 24 24"
   }, mapa[nome]);
 }
+
+/* ---------- Categorias ---------- */
 const CATEGORIAS = [{
   id: "energia",
   nome: "Energia",
@@ -366,6 +411,8 @@ function rotuloRelativo(vencimento) {
   const [, m, d] = vencimento.split("-");
   return `${d} ${MESES_ABREV[Number(m) - 1].toUpperCase()}`;
 }
+
+/* ---------- Armazenamento local (o app roda fora do Claude, então usa localStorage do navegador) ---------- */
 const storage = {
   get: k => {
     try {
@@ -642,54 +689,54 @@ function ControleCasa() {
     setFiltroCategoria(catId);
     setTab("inicio");
   };
-  return React.createElement("div", {
+  return /*#__PURE__*/React.createElement("div", {
     className: `cc-root ${escuro ? "escuro" : "claro"}`
-  }, React.createElement("header", {
+  }, /*#__PURE__*/React.createElement("header", {
     className: "cc-appbar"
-  }, React.createElement("button", {
+  }, /*#__PURE__*/React.createElement("button", {
     className: "cc-icon-btn",
     "aria-label": "Menu",
     onClick: () => setDrawerAberto(true)
-  }, React.createElement(Icon, {
+  }, /*#__PURE__*/React.createElement(Icon, {
     nome: "menu",
     size: 20
-  })), React.createElement("div", {
+  })), /*#__PURE__*/React.createElement("div", {
     className: "cc-brand"
-  }, React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("span", {
     className: "cc-brand-icone"
-  }, React.createElement(Icon, {
+  }, /*#__PURE__*/React.createElement(Icon, {
     nome: "home",
     size: 16
-  })), React.createElement("span", null, "CONTROLE CASA")), React.createElement("button", {
+  })), /*#__PURE__*/React.createElement("span", null, "CONTROLE CASA")), /*#__PURE__*/React.createElement("button", {
     className: "cc-icon-btn",
     "aria-label": "Alternar tema",
     onClick: () => setTema(escuro ? "claro" : "escuro")
-  }, React.createElement(Icon, {
+  }, /*#__PURE__*/React.createElement(Icon, {
     nome: escuro ? "sun" : "moon",
     size: 18
-  }))), tab !== "compras" && React.createElement("div", {
+  }))), tab !== "compras" && tab !== "senhas" && /*#__PURE__*/React.createElement("div", {
     className: "cc-mes-nav"
-  }, React.createElement("button", {
+  }, /*#__PURE__*/React.createElement("button", {
     "aria-label": "Mês anterior",
     onClick: () => mudarMes(-1)
-  }, React.createElement(Icon, {
+  }, /*#__PURE__*/React.createElement(Icon, {
     nome: "chevronLeft",
     size: 20
-  })), React.createElement("button", {
+  })), /*#__PURE__*/React.createElement("button", {
     className: "cc-mes-pill",
     onClick: () => setPickerMes(true)
-  }, React.createElement(Icon, {
+  }, /*#__PURE__*/React.createElement(Icon, {
     nome: "calendar",
     size: 14
-  }), React.createElement("span", null, MESES[cursor.m].toUpperCase(), " ", cursor.y)), React.createElement("button", {
+  }), /*#__PURE__*/React.createElement("span", null, MESES[cursor.m].toUpperCase(), " ", cursor.y)), /*#__PURE__*/React.createElement("button", {
     "aria-label": "Próximo mês",
     onClick: () => mudarMes(1)
-  }, React.createElement(Icon, {
+  }, /*#__PURE__*/React.createElement(Icon, {
     nome: "chevronRight",
     size: 20
-  }))), React.createElement("main", {
+  }))), /*#__PURE__*/React.createElement("main", {
     className: "cc-conteudo"
-  }, tab === "inicio" && React.createElement(TabInicio, {
+  }, tab === "inicio" && /*#__PURE__*/React.createElement(TabInicio, {
     resumo: resumo,
     serieMeses: ultimosSeisMeses,
     proximosVencimentos: proximosVencimentos,
@@ -717,13 +764,13 @@ function ControleCasa() {
     setBusca: setBusca,
     mesLabel: MESES[cursor.m].toLowerCase(),
     verTodosVencimentos: () => setFiltroStatus("pendente")
-  }), tab === "calendario" && React.createElement(TabCalendario, {
+  }), tab === "calendario" && /*#__PURE__*/React.createElement(TabCalendario, {
     cursor: cursor,
     itensDoMes: itensDoMes,
     statusDe: statusDe,
     diaSelecionado: diaCalendario,
     setDiaSelecionado: setDiaCalendario
-  }), tab === "compras" && React.createElement(TabCompras, {
+  }), tab === "compras" && /*#__PURE__*/React.createElement(TabCompras, {
     compras: compras,
     setCompras: setCompras,
     despensa: despensa,
@@ -734,123 +781,132 @@ function ControleCasa() {
     setPrecos: setPrecos,
     onLancar: lancarCompra,
     avisar: setToast
-  }), tab === "relatorios" && React.createElement(TabRelatorios, {
+  }), tab === "relatorios" && /*#__PURE__*/React.createElement(TabRelatorios, {
     serieMeses: ultimosSeisMeses,
     itensDoMes: itensDoMes,
     cursor: cursor
-  }), tab === "categorias" && React.createElement(TabCategorias, {
+  }), tab === "categorias" && /*#__PURE__*/React.createElement(TabCategorias, {
     itensDoMes: itensDoMes,
     onAbrirCategoria: abrirNovoNaCategoria
-  }), tab === "mais" && React.createElement(TabMais, {
+  }), tab === "senhas" && /*#__PURE__*/React.createElement(TabSenhas, {
+    avisar: setToast
+  }), tab === "mais" && /*#__PURE__*/React.createElement(TabMais, {
     tema: tema,
     setTema: setTema,
     onLimpar: limparDados,
     totalContas: bills.length + avulsas.length
-  }), React.createElement("div", {
+  }), /*#__PURE__*/React.createElement("div", {
     style: {
       height: 90
     }
-  })), tab === "inicio" && React.createElement("button", {
+  })), tab === "inicio" && /*#__PURE__*/React.createElement("button", {
     className: "cc-fab",
     onClick: () => setSheet({
       mode: "escolher"
     }),
     "aria-label": "Adicionar conta"
-  }, React.createElement(Icon, {
+  }, /*#__PURE__*/React.createElement(Icon, {
     nome: "plus",
     size: 22
-  })), React.createElement("nav", {
+  })), /*#__PURE__*/React.createElement("nav", {
     className: "cc-tabbar"
-  }, React.createElement(TabBtn, {
+  }, /*#__PURE__*/React.createElement(TabBtn, {
     ativo: tab === "inicio",
     onClick: () => setTab("inicio"),
     nome: "home",
     label: "Início"
-  }), React.createElement(TabBtn, {
+  }), /*#__PURE__*/React.createElement(TabBtn, {
     ativo: tab === "compras",
     onClick: () => setTab("compras"),
     nome: "cart",
     label: "Compras"
-  }), React.createElement(TabBtn, {
+  }), /*#__PURE__*/React.createElement(TabBtn, {
     ativo: tab === "calendario",
     onClick: () => setTab("calendario"),
     nome: "calendar",
     label: "Calendário"
-  }), React.createElement(TabBtn, {
+  }), /*#__PURE__*/React.createElement(TabBtn, {
     ativo: tab === "relatorios",
     onClick: () => setTab("relatorios"),
     nome: "bars",
     label: "Relatórios"
-  }), React.createElement(TabBtn, {
+  }), /*#__PURE__*/React.createElement(TabBtn, {
     ativo: tab === "categorias",
     onClick: () => setTab("categorias"),
     nome: "tag",
     label: "Categorias"
-  }), React.createElement(TabBtn, {
+  }), /*#__PURE__*/React.createElement(TabBtn, {
+    ativo: tab === "senhas",
+    onClick: () => setTab("senhas"),
+    nome: "lock",
+    label: "Senhas"
+  }), /*#__PURE__*/React.createElement(TabBtn, {
     ativo: tab === "mais",
     onClick: () => setTab("mais"),
     nome: "dots",
     label: "Mais"
-  })), drawerAberto && React.createElement("div", {
+  })), drawerAberto && /*#__PURE__*/React.createElement("div", {
     className: "cc-drawer-fundo",
     onClick: () => setDrawerAberto(false)
-  }, React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("div", {
     className: "cc-drawer",
     onClick: e => e.stopPropagation()
-  }, React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("div", {
     className: "cc-brand",
     style: {
       marginBottom: 18
     }
-  }, React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("span", {
     className: "cc-brand-icone"
-  }, React.createElement(Icon, {
+  }, /*#__PURE__*/React.createElement(Icon, {
     nome: "home",
     size: 16
-  })), React.createElement("span", null, "CONTROLE CASA")), [["inicio", "home", "Início"], ["compras", "cart", "Compras"], ["calendario", "calendar", "Calendário"], ["relatorios", "bars", "Relatórios"], ["categorias", "tag", "Categorias"], ["mais", "dots", "Mais"]].map(([id, icone, label]) => React.createElement("button", {
+  })), /*#__PURE__*/React.createElement("span", null, "CONTROLE CASA")), [["inicio", "home", "Início"], ["compras", "cart", "Compras"], ["calendario", "calendar", "Calendário"], ["relatorios", "bars", "Relatórios"], ["categorias", "tag", "Categorias"], ["senhas", "lock", "Senhas"], ["mais", "dots", "Mais"]].map(([id, icone, label]) => /*#__PURE__*/React.createElement("button", {
     key: id,
     className: `cc-drawer-item ${tab === id ? "ativo" : ""}`,
     onClick: () => {
       setTab(id);
       setDrawerAberto(false);
     }
-  }, React.createElement(Icon, {
+  }, /*#__PURE__*/React.createElement(Icon, {
     nome: icone,
     size: 18
-  }), " ", label)))), pickerMes && React.createElement(Sheet, {
+  }), " ", label)))), pickerMes && /*#__PURE__*/React.createElement(Sheet, {
     onClose: () => setPickerMes(false)
-  }, React.createElement(SeletorMes, {
+  }, /*#__PURE__*/React.createElement(SeletorMes, {
     cursor: cursor,
     onEscolher: irParaMes
-  })), sheet && React.createElement(Sheet, {
+  })), sheet && /*#__PURE__*/React.createElement(Sheet, {
     onClose: () => setSheet(null)
-  }, sheet.mode === "escolher" && React.createElement(EscolhaTipo, {
+  }, sheet.mode === "escolher" && /*#__PURE__*/React.createElement(EscolhaTipo, {
     onFixa: () => setSheet({
       mode: "novaConta"
     }),
     onAvulsa: () => setSheet({
       mode: "novaAvulsa"
     })
-  }), sheet.mode === "novaConta" && React.createElement(FormConta, {
+  }), sheet.mode === "novaConta" && /*#__PURE__*/React.createElement(FormConta, {
     onSalvar: salvarNovaConta,
     onCancelar: () => setSheet(null)
-  }), sheet.mode === "editarConta" && React.createElement(FormConta, {
+  }), sheet.mode === "editarConta" && /*#__PURE__*/React.createElement(FormConta, {
     inicial: sheet.data,
     onSalvar: f => salvarEdicaoConta(sheet.data.id, f),
     onCancelar: () => setSheet(null)
-  }), sheet.mode === "novaAvulsa" && React.createElement(FormAvulsa, {
+  }), sheet.mode === "novaAvulsa" && /*#__PURE__*/React.createElement(FormAvulsa, {
     onSalvar: salvarNovaAvulsa,
     onCancelar: () => setSheet(null),
     mesAtual: mKey
-  }), sheet.mode === "editarAvulsa" && React.createElement(FormAvulsa, {
+  }), sheet.mode === "editarAvulsa" && /*#__PURE__*/React.createElement(FormAvulsa, {
     inicial: sheet.data,
     onSalvar: f => salvarEdicaoAvulsa(sheet.data.id, f),
     onCancelar: () => setSheet(null),
     mesAtual: mKey
-  })), toast && React.createElement("div", {
+  })), toast && /*#__PURE__*/React.createElement("div", {
     className: "cc-toast"
   }, toast));
 }
+
+/* ---------- Compras: lista, despensa e essenciais ---------- */
 const CESTA_BASICA = [["Arroz", "pacote 5 kg", 3, "pct"], ["Feijão", "pacote 1 kg", 18, "pct"], ["Carne", "kg", 24, "kg"], ["Leite", "caixa 1 L", 30, "cx"], ["Farinha de trigo", "pacote 1 kg", 6, "pct"], ["Batata", "kg", 24, "kg"], ["Tomate", "kg", 36, "kg"], ["Pão francês", "kg", 24, "kg"], ["Café", "pacote 500 g", 5, "pct"], ["Banana", "dúzia", 30, "dz"], ["Açúcar", "pacote 1 kg", 12, "pct"], ["Óleo de soja", "garrafa 900 ml", 4, "un"], ["Manteiga", "pote 500 g", 6, "un"]];
 const cestaPadrao = () => CESTA_BASICA.map(([nome, emb, q, un]) => ({
   id: uid(),
@@ -895,13 +951,13 @@ function Contador({
     onChange(inteiro ? Math.round(n) : arred(n));
     setTxt(null);
   };
-  return React.createElement("div", {
+  return /*#__PURE__*/React.createElement("div", {
     className: `cp-qtd ${tom || ""}`
-  }, React.createElement("button", {
+  }, /*#__PURE__*/React.createElement("button", {
     type: "button",
     "aria-label": `Menos: ${rotulo}`,
     onClick: () => onChange(Math.max(0, arred(valor - passo)))
-  }, "−"), React.createElement("input", {
+  }, "−"), /*#__PURE__*/React.createElement("input", {
     inputMode: inteiro ? "numeric" : "decimal",
     value: txt !== null ? txt : fmtQ(valor),
     "aria-label": rotulo,
@@ -910,7 +966,7 @@ function Contador({
     onKeyDown: e => {
       if (e.key === "Enter") e.target.blur();
     }
-  }), React.createElement("button", {
+  }), /*#__PURE__*/React.createElement("button", {
     type: "button",
     "aria-label": `Mais: ${rotulo}`,
     onClick: () => onChange(arred(valor + passo))
@@ -929,9 +985,9 @@ function CampoPreco({
       setTxt(null);
     }
   };
-  return React.createElement("label", {
+  return /*#__PURE__*/React.createElement("label", {
     className: "cp-rs"
-  }, React.createElement("span", null, "R$"), React.createElement("input", {
+  }, /*#__PURE__*/React.createElement("span", null, "R$"), /*#__PURE__*/React.createElement("input", {
     inputMode: "decimal",
     placeholder: placeholder || "0,00",
     "aria-label": rotulo,
@@ -1040,6 +1096,8 @@ function TabCompras({
   const totalCarrinho = arred(noCarrinho.reduce((s, i) => s + subtotal(i), 0));
   const totalLista = arred(compras.reduce((s, i) => s + subtotal(i), 0));
   const semPreco = noCarrinho.filter(i => !i.preco).length;
+
+  /* formulários */
   const [fNome, setFNome] = useState("");
   const [fQ, setFQ] = useState(1);
   const [fUn, setFUn] = useState("un");
@@ -1166,43 +1224,43 @@ function TabCompras({
   };
   const itemLista = it => {
     const d = achaDesp(it.nome);
-    return React.createElement("article", {
+    return /*#__PURE__*/React.createElement("article", {
       key: it.id,
       className: `cp-item ${it.ok ? "ok" : ""}`
-    }, React.createElement("div", {
+    }, /*#__PURE__*/React.createElement("div", {
       className: "cp-linha"
-    }, React.createElement("button", {
+    }, /*#__PURE__*/React.createElement("button", {
       className: "cp-check",
       "aria-label": `Marcar ${it.nome}`,
       onClick: () => mudarItem(it.id, {
         ok: !it.ok
       })
-    }, React.createElement("span", null, it.ok && React.createElement(Icon, {
+    }, /*#__PURE__*/React.createElement("span", null, it.ok && /*#__PURE__*/React.createElement(Icon, {
       nome: "check",
       size: 14
-    }))), React.createElement("span", {
+    }))), /*#__PURE__*/React.createElement("span", {
       className: "cp-nome"
-    }, it.nome, d && React.createElement("small", {
+    }, it.nome, d && /*#__PURE__*/React.createElement("small", {
       className: "cp-tag"
-    }, "Em casa: ", d.f, " fechado(s), ", d.a, " aberto(s)")), React.createElement("button", {
+    }, "Em casa: ", d.f, " fechado(s), ", d.a, " aberto(s)")), /*#__PURE__*/React.createElement("button", {
       className: "cc-icon-btn cp-x",
       "aria-label": `Remover ${it.nome}`,
       onClick: () => setCompras(l => l.filter(x => x.id !== it.id))
-    }, React.createElement(Icon, {
+    }, /*#__PURE__*/React.createElement(Icon, {
       nome: "trash",
       size: 16
-    }))), React.createElement("div", {
+    }))), /*#__PURE__*/React.createElement("div", {
       className: "cp-linha cp-recuo"
-    }, React.createElement(Contador, {
+    }, /*#__PURE__*/React.createElement(Contador, {
       valor: it.q,
       passo: passoDe(it.un),
       rotulo: `quantidade de ${it.nome}`,
       onChange: q => mudarItem(it.id, {
         q
       })
-    }), React.createElement("span", {
+    }), /*#__PURE__*/React.createElement("span", {
       className: "cp-un"
-    }, it.un), React.createElement(CampoPreco, {
+    }, it.un), /*#__PURE__*/React.createElement(CampoPreco, {
       valor: it.preco,
       rotulo: `preço de ${it.nome}`,
       onChange: p => {
@@ -1211,7 +1269,7 @@ function TabCompras({
         });
         lembrar(it.nome, p);
       }
-    }), React.createElement("span", {
+    }), /*#__PURE__*/React.createElement("span", {
       className: `cp-sub ${it.preco ? "" : "vazio"}`
     }, it.preco ? fmtBRL(subtotal(it)) : "sem preço")));
   };
@@ -1227,76 +1285,76 @@ function TabCompras({
   const completos = contFiltro.ok;
   const despVisivel = despensa.filter(d => !buscaD.trim() || chaveNome(d.nome).includes(chaveNome(buscaD)));
   const essVisivel = essenciais.filter(e => filtroE === "todos" || estado(e) === filtroE);
-  return React.createElement("section", {
+  return /*#__PURE__*/React.createElement("section", {
     className: "cc-secao"
-  }, React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("div", {
     className: "cp-abas",
     role: "tablist"
-  }, [["lista", "Lista"], ["despensa", "Despensa"], ["essenciais", "Essenciais"]].map(([id, nome]) => React.createElement("button", {
+  }, [["lista", "Lista"], ["despensa", "Despensa"], ["essenciais", "Essenciais"]].map(([id, nome]) => /*#__PURE__*/React.createElement("button", {
     key: id,
     role: "tab",
     "aria-selected": sub === id,
     className: sub === id ? "ativo" : "",
     onClick: () => setSub(id)
-  }, nome))), sub === "lista" && React.createElement(React.Fragment, null, React.createElement("form", {
+  }, nome))), sub === "lista" && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("form", {
     className: "cp-form",
     onSubmit: enviarLista
-  }, React.createElement("input", {
+  }, /*#__PURE__*/React.createElement("input", {
     className: "cp-input",
     value: fNome,
     onChange: e => setFNome(e.target.value),
     placeholder: "O que você precisa? Ex.: arroz"
-  }), React.createElement("div", {
+  }), /*#__PURE__*/React.createElement("div", {
     className: "cp-linha"
-  }, React.createElement(Contador, {
+  }, /*#__PURE__*/React.createElement(Contador, {
     valor: fQ,
     passo: passoDe(fUn),
     rotulo: "quantidade",
     onChange: setFQ
-  }), React.createElement("select", {
+  }), /*#__PURE__*/React.createElement("select", {
     className: "cp-select",
     value: fUn,
     onChange: e => setFUn(e.target.value),
     "aria-label": "Unidade"
-  }, UNIDADES.map(u => React.createElement("option", {
+  }, UNIDADES.map(u => /*#__PURE__*/React.createElement("option", {
     key: u
-  }, u))), React.createElement(CampoPreco, {
+  }, u))), /*#__PURE__*/React.createElement(CampoPreco, {
     valor: fPreco,
     rotulo: "preço por unidade",
     placeholder: "Preço",
     onChange: setFPreco
-  })), React.createElement("button", {
+  })), /*#__PURE__*/React.createElement("button", {
     type: "submit",
     className: "cc-btn cc-btn-primario",
     disabled: !fNome.trim()
-  }, React.createElement(Icon, {
+  }, /*#__PURE__*/React.createElement(Icon, {
     nome: "plus",
     size: 15
-  }), " Adicionar")), React.createElement("div", {
+  }), " Adicionar")), /*#__PURE__*/React.createElement("div", {
     className: "cc-secao-topo cp-titulo"
-  }, React.createElement("h2", null, "Para comprar"), React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("h2", null, "Para comprar"), /*#__PURE__*/React.createElement("span", {
     className: "cp-conta"
-  }, pend.length || "")), pend.length ? pend.map(itemLista) : React.createElement("div", {
+  }, pend.length || "")), pend.length ? pend.map(itemLista) : /*#__PURE__*/React.createElement("div", {
     className: "cc-vazio"
-  }, React.createElement("p", {
+  }, /*#__PURE__*/React.createElement("p", {
     className: "cc-vazio-sub"
-  }, "Nada pendente. Adicione um item acima.")), React.createElement("div", {
+  }, "Nada pendente. Adicione um item acima.")), /*#__PURE__*/React.createElement("div", {
     className: "cc-secao-topo cp-titulo"
-  }, React.createElement("h2", null, "No carrinho"), React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("h2", null, "No carrinho"), /*#__PURE__*/React.createElement("span", {
     className: "cp-conta"
-  }, noCarrinho.length || "")), noCarrinho.length ? noCarrinho.map(itemLista) : React.createElement("div", {
+  }, noCarrinho.length || "")), noCarrinho.length ? noCarrinho.map(itemLista) : /*#__PURE__*/React.createElement("div", {
     className: "cc-vazio"
-  }, React.createElement("p", {
+  }, /*#__PURE__*/React.createElement("p", {
     className: "cc-vazio-sub"
-  }, "Toque no quadradinho quando pegar um item.")), React.createElement("section", {
+  }, "Toque no quadradinho quando pegar um item.")), /*#__PURE__*/React.createElement("section", {
     className: "cc-resumo-card cp-total"
-  }, React.createElement("p", {
+  }, /*#__PURE__*/React.createElement("p", {
     className: "cc-resumo-rotulo"
-  }, "Total no carrinho"), React.createElement("p", {
+  }, "Total no carrinho"), /*#__PURE__*/React.createElement("p", {
     className: "cc-resumo-valor"
-  }, fmtBRL(totalCarrinho)), React.createElement("p", {
+  }, fmtBRL(totalCarrinho)), /*#__PURE__*/React.createElement("p", {
     className: "cc-resumo-sub"
-  }, noCarrinho.length ? semPreco ? `${semPreco} item(ns) no carrinho sem preço` : `${noCarrinho.length} item(ns) somados` : "Marque os itens que pegou", totalLista ? ` · Lista toda: ${fmtBRL(totalLista)}` : ""), React.createElement("button", {
+  }, noCarrinho.length ? semPreco ? `${semPreco} item(ns) no carrinho sem preço` : `${noCarrinho.length} item(ns) somados` : "Marque os itens que pegou", totalLista ? ` · Lista toda: ${fmtBRL(totalLista)}` : ""), /*#__PURE__*/React.createElement("button", {
     className: "cc-btn cc-btn-primario",
     style: {
       width: "100%",
@@ -1304,64 +1362,64 @@ function TabCompras({
     },
     onClick: lancar,
     disabled: !totalCarrinho
-  }, "Lançar nas despesas do mês")), React.createElement("div", {
+  }, "Lançar nas despesas do mês")), /*#__PURE__*/React.createElement("div", {
     className: "cp-acoes"
-  }, React.createElement("button", {
+  }, /*#__PURE__*/React.createElement("button", {
     className: "cc-btn cc-btn-secundario",
     onClick: copiar
-  }, "Copiar lista"), React.createElement("button", {
+  }, "Copiar lista"), /*#__PURE__*/React.createElement("button", {
     className: "cc-btn cc-btn-secundario",
     onClick: guardarNaDespensa
-  }, "Guardar pegos na despensa"), React.createElement("button", {
+  }, "Guardar pegos na despensa"), /*#__PURE__*/React.createElement("button", {
     className: "cc-btn cc-btn-secundario",
     onClick: () => {
       const n = noCarrinho.length;
       setCompras(l => l.filter(i => !i.ok));
       avisar(n ? `${n} item(ns) tirado(s)` : "Nenhum item marcado");
     }
-  }, "Tirar itens já pegos"), React.createElement("button", {
+  }, "Tirar itens já pegos"), /*#__PURE__*/React.createElement("button", {
     className: "cc-btn cc-btn-secundario cc-btn-perigo",
     onClick: () => {
       if (compras.length && window.confirm("Apagar a lista de compras inteira?")) setCompras([]);
     }
-  }, "Apagar lista"))), sub === "despensa" && React.createElement(React.Fragment, null, React.createElement("form", {
+  }, "Apagar lista"))), sub === "despensa" && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("form", {
     className: "cp-form",
     onSubmit: enviarDesp
-  }, React.createElement("input", {
+  }, /*#__PURE__*/React.createElement("input", {
     className: "cp-input",
     value: dNome,
     onChange: e => setDNome(e.target.value),
     placeholder: "O que tem em casa? Ex.: leite"
-  }), React.createElement("div", {
+  }), /*#__PURE__*/React.createElement("div", {
     className: "cp-linha"
-  }, React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("div", {
     className: "cp-cx"
-  }, React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("span", {
     className: "cp-rot fechado"
-  }, "Fechados"), React.createElement(Contador, {
+  }, "Fechados"), /*#__PURE__*/React.createElement(Contador, {
     valor: dF,
     inteiro: true,
     tom: "fechado",
     rotulo: "fechados",
     onChange: setDF
-  })), React.createElement("div", {
+  })), /*#__PURE__*/React.createElement("div", {
     className: "cp-cx"
-  }, React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("span", {
     className: "cp-rot aberto"
-  }, "Abertos"), React.createElement(Contador, {
+  }, "Abertos"), /*#__PURE__*/React.createElement(Contador, {
     valor: dA,
     inteiro: true,
     tom: "aberto",
     rotulo: "abertos",
     onChange: setDA
-  }))), React.createElement("button", {
+  }))), /*#__PURE__*/React.createElement("button", {
     type: "submit",
     className: "cc-btn cc-btn-primario",
     disabled: !dNome.trim()
-  }, React.createElement(Icon, {
+  }, /*#__PURE__*/React.createElement(Icon, {
     nome: "plus",
     size: 15
-  }), " Adicionar")), React.createElement("input", {
+  }), " Adicionar")), /*#__PURE__*/React.createElement("input", {
     className: "cc-busca-input",
     style: {
       marginTop: 14
@@ -1369,39 +1427,39 @@ function TabCompras({
     value: buscaD,
     onChange: e => setBuscaD(e.target.value),
     placeholder: "Procurar na despensa…"
-  }), React.createElement("div", {
+  }), /*#__PURE__*/React.createElement("div", {
     className: "cc-secao-topo cp-titulo"
-  }, React.createElement("h2", null, "Na despensa"), React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("h2", null, "Na despensa"), /*#__PURE__*/React.createElement("span", {
     className: "cp-conta"
-  }, despensa.length || "")), !despVisivel.length && React.createElement("div", {
+  }, despensa.length || "")), !despVisivel.length && /*#__PURE__*/React.createElement("div", {
     className: "cc-vazio"
-  }, React.createElement("p", {
+  }, /*#__PURE__*/React.createElement("p", {
     className: "cc-vazio-sub"
   }, despensa.length ? "Nada encontrado." : "Sua despensa está vazia. Adicione o que tem em casa.")), despVisivel.map(d => {
     const total = d.f + d.a;
-    return React.createElement("article", {
+    return /*#__PURE__*/React.createElement("article", {
       key: d.id,
       className: `cp-item ${total === 0 ? "acabou" : ""}`
-    }, React.createElement("div", {
+    }, /*#__PURE__*/React.createElement("div", {
       className: "cp-linha"
-    }, React.createElement("span", {
+    }, /*#__PURE__*/React.createElement("span", {
       className: "cp-nome"
-    }, d.nome), React.createElement("span", {
+    }, d.nome), /*#__PURE__*/React.createElement("span", {
       className: `cc-status ${total === 0 ? "cc-status-atrasado" : "cc-status-pago"}`
-    }, total === 0 ? "ACABOU" : `TOTAL ${total}`), React.createElement("button", {
+    }, total === 0 ? "ACABOU" : `TOTAL ${total}`), /*#__PURE__*/React.createElement("button", {
       className: "cc-icon-btn cp-x",
       "aria-label": `Remover ${d.nome}`,
       onClick: () => setDespensa(l => l.filter(x => x.id !== d.id))
-    }, React.createElement(Icon, {
+    }, /*#__PURE__*/React.createElement(Icon, {
       nome: "trash",
       size: 16
-    }))), React.createElement("div", {
+    }))), /*#__PURE__*/React.createElement("div", {
       className: "cp-linha"
-    }, React.createElement("div", {
+    }, /*#__PURE__*/React.createElement("div", {
       className: "cp-cx"
-    }, React.createElement("span", {
+    }, /*#__PURE__*/React.createElement("span", {
       className: "cp-rot fechado"
-    }, "Fechados"), React.createElement(Contador, {
+    }, "Fechados"), /*#__PURE__*/React.createElement(Contador, {
       valor: d.f,
       inteiro: true,
       tom: "fechado",
@@ -1409,11 +1467,11 @@ function TabCompras({
       onChange: v => mudarDesp(d.nome, () => ({
         f: v
       }))
-    })), React.createElement("div", {
+    })), /*#__PURE__*/React.createElement("div", {
       className: "cp-cx"
-    }, React.createElement("span", {
+    }, /*#__PURE__*/React.createElement("span", {
       className: "cp-rot aberto"
-    }, "Abertos"), React.createElement(Contador, {
+    }, "Abertos"), /*#__PURE__*/React.createElement(Contador, {
       valor: d.a,
       inteiro: true,
       tom: "aberto",
@@ -1421,59 +1479,59 @@ function TabCompras({
       onChange: v => mudarDesp(d.nome, () => ({
         a: v
       }))
-    }))), React.createElement("div", {
+    }))), /*#__PURE__*/React.createElement("div", {
       className: "cp-linha cp-fim"
-    }, d.f > 0 && React.createElement("button", {
+    }, d.f > 0 && /*#__PURE__*/React.createElement("button", {
       className: "cc-btn cp-abrir",
       onClick: () => abrirUm(d.nome)
-    }, "Abri um"), React.createElement("button", {
+    }, "Abri um"), /*#__PURE__*/React.createElement("button", {
       className: "cc-btn cp-comprar",
       onClick: () => {
         addLista(d.nome, 1, "un");
         avisar(`${d.nome} foi pra lista`);
       }
-    }, React.createElement(Icon, {
+    }, /*#__PURE__*/React.createElement(Icon, {
       nome: "plus",
       size: 14
     }), " Lista")));
-  }), React.createElement("div", {
+  }), /*#__PURE__*/React.createElement("div", {
     className: "cp-acoes"
-  }, React.createElement("button", {
+  }, /*#__PURE__*/React.createElement("button", {
     className: "cc-btn cc-btn-secundario",
     onClick: mandarAcabados
-  }, "Mandar os que acabaram pra lista"), React.createElement("button", {
+  }, "Mandar os que acabaram pra lista"), /*#__PURE__*/React.createElement("button", {
     className: "cc-btn cc-btn-secundario cc-btn-perigo",
     onClick: () => {
       if (despensa.length && window.confirm("Apagar a despensa inteira?")) setDespensa([]);
     }
-  }, "Apagar despensa"))), sub === "essenciais" && React.createElement(React.Fragment, null, React.createElement("section", {
+  }, "Apagar despensa"))), sub === "essenciais" && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("section", {
     className: "cc-resumo-card"
-  }, React.createElement("p", {
+  }, /*#__PURE__*/React.createElement("p", {
     className: "cc-resumo-rotulo"
-  }, "Essenciais completos em casa"), React.createElement("p", {
+  }, "Essenciais completos em casa"), /*#__PURE__*/React.createElement("p", {
     className: "cc-resumo-valor"
-  }, completos, " de ", essenciais.length), React.createElement("div", {
+  }, completos, " de ", essenciais.length), /*#__PURE__*/React.createElement("div", {
     className: "cp-barra"
-  }, React.createElement("i", {
+  }, /*#__PURE__*/React.createElement("i", {
     style: {
       width: `${essenciais.length ? Math.round(completos / essenciais.length * 100) : 0}%`
     }
-  })), React.createElement("button", {
+  })), /*#__PURE__*/React.createElement("button", {
     className: "cc-btn cc-btn-primario",
     style: {
       width: "100%",
       marginTop: 12
     },
     onClick: mandarFaltando
-  }, "Mandar tudo que falta pra lista")), React.createElement("div", {
+  }, "Mandar tudo que falta pra lista")), /*#__PURE__*/React.createElement("div", {
     className: "cp-filtros"
-  }, [["todos", "Todos"], ["comprar", "Comprar"], ["lista", "Na lista"], ["ok", "Completos"]].map(([id, nome]) => React.createElement("button", {
+  }, [["todos", "Todos"], ["comprar", "Comprar"], ["lista", "Na lista"], ["ok", "Completos"]].map(([id, nome]) => /*#__PURE__*/React.createElement("button", {
     key: id,
     className: `cp-filtro ${id} ${filtroE === id ? "ativo" : ""}`,
     onClick: () => setFiltroE(id)
-  }, nome, " ", React.createElement("span", null, contFiltro[id])))), !essVisivel.length && React.createElement("div", {
+  }, nome, " ", /*#__PURE__*/React.createElement("span", null, contFiltro[id])))), !essVisivel.length && /*#__PURE__*/React.createElement("div", {
     className: "cc-vazio"
-  }, React.createElement("p", {
+  }, /*#__PURE__*/React.createElement("p", {
     className: "cc-vazio-sub"
   }, essenciais.length ? "Nenhum item neste filtro." : "Nenhum essencial. Adicione abaixo ou restaure a cesta básica.")), essVisivel.map(e => {
     const d = achaDesp(e.nome);
@@ -1484,31 +1542,31 @@ function TabCompras({
     const st = estado(e);
     const l = naLista(e.nome);
     const pct = e.q ? Math.min(100, Math.round(c / e.q * 100)) : 100;
-    return React.createElement("article", {
+    return /*#__PURE__*/React.createElement("article", {
       key: e.id,
       className: `cp-item cp-ess ${st}`
-    }, React.createElement("div", {
+    }, /*#__PURE__*/React.createElement("div", {
       className: "cp-linha"
-    }, React.createElement("span", {
+    }, /*#__PURE__*/React.createElement("span", {
       className: "cp-nome"
-    }, e.nome, e.emb && React.createElement("small", {
+    }, e.nome, e.emb && /*#__PURE__*/React.createElement("small", {
       className: "cp-emb"
-    }, e.emb)), React.createElement("span", {
+    }, e.emb)), /*#__PURE__*/React.createElement("span", {
       className: `cc-status ${st === "ok" ? "cc-status-pago" : st === "lista" ? "cc-status-pendente" : "cc-status-atrasado"}`
-    }, st === "ok" ? "NÃO PRECISA COMPRAR" : st === "lista" ? `NA LISTA (${fmtQ(l.q)} ${e.un})` : `COMPRAR ${fmtQ(fl)} ${e.un}`)), React.createElement("div", {
+    }, st === "ok" ? "NÃO PRECISA COMPRAR" : st === "lista" ? `NA LISTA (${fmtQ(l.q)} ${e.un})` : `COMPRAR ${fmtQ(fl)} ${e.un}`)), /*#__PURE__*/React.createElement("div", {
       className: "cp-barra fina"
-    }, React.createElement("i", {
+    }, /*#__PURE__*/React.createElement("i", {
       className: fl && c ? "parcial" : "",
       style: {
         width: `${pct}%`
       }
-    })), React.createElement("div", {
+    })), /*#__PURE__*/React.createElement("div", {
       className: "cp-linha"
-    }, React.createElement("div", {
+    }, /*#__PURE__*/React.createElement("div", {
       className: "cp-cx"
-    }, React.createElement("span", {
+    }, /*#__PURE__*/React.createElement("span", {
       className: "cp-rot fechado"
-    }, "Fechados em casa"), React.createElement(Contador, {
+    }, "Fechados em casa"), /*#__PURE__*/React.createElement(Contador, {
       valor: f,
       inteiro: true,
       tom: "fechado",
@@ -1516,11 +1574,11 @@ function TabCompras({
       onChange: v => mudarDesp(e.nome, () => ({
         f: v
       }))
-    })), React.createElement("div", {
+    })), /*#__PURE__*/React.createElement("div", {
       className: "cp-cx"
-    }, React.createElement("span", {
+    }, /*#__PURE__*/React.createElement("span", {
       className: "cp-rot aberto"
-    }, "Abertos em casa"), React.createElement(Contador, {
+    }, "Abertos em casa"), /*#__PURE__*/React.createElement(Contador, {
       valor: a,
       inteiro: true,
       tom: "aberto",
@@ -1528,11 +1586,11 @@ function TabCompras({
       onChange: v => mudarDesp(e.nome, () => ({
         a: v
       }))
-    })), React.createElement("div", {
+    })), /*#__PURE__*/React.createElement("div", {
       className: "cp-cx"
-    }, React.createElement("span", {
+    }, /*#__PURE__*/React.createElement("span", {
       className: "cp-rot"
-    }, "Tem que ter"), React.createElement(Contador, {
+    }, "Tem que ter"), /*#__PURE__*/React.createElement(Contador, {
       valor: e.q,
       inteiro: true,
       rotulo: `meta de ${e.nome}`,
@@ -1540,79 +1598,79 @@ function TabCompras({
         ...x,
         q: v
       } : x))
-    }))), React.createElement("div", {
+    }))), /*#__PURE__*/React.createElement("div", {
       className: "cp-linha cp-fim"
-    }, f > 0 && React.createElement("button", {
+    }, f > 0 && /*#__PURE__*/React.createElement("button", {
       className: "cc-btn cp-abrir",
       onClick: () => abrirUm(e.nome)
-    }, "Abri um"), st === "comprar" && React.createElement("button", {
+    }, "Abri um"), st === "comprar" && /*#__PURE__*/React.createElement("button", {
       className: "cc-btn cp-comprar",
       onClick: () => {
         setCompras(list => garantirNaLista(list, e.nome, fl, e.un));
         avisar(`${fmtQ(fl)} ${e.un} de ${e.nome} na lista`);
       }
-    }, React.createElement(Icon, {
+    }, /*#__PURE__*/React.createElement(Icon, {
       nome: "plus",
       size: 14
-    }), " Lista"), React.createElement("button", {
+    }), " Lista"), /*#__PURE__*/React.createElement("button", {
       className: "cc-icon-btn cp-x",
       "aria-label": `Remover ${e.nome} dos essenciais`,
       onClick: () => setEssenciais(list => list.filter(x => x.id !== e.id))
-    }, React.createElement(Icon, {
+    }, /*#__PURE__*/React.createElement(Icon, {
       nome: "trash",
       size: 16
     }))));
-  }), React.createElement("form", {
+  }), /*#__PURE__*/React.createElement("form", {
     className: "cp-form",
     style: {
       marginTop: 14
     },
     onSubmit: enviarEss
-  }, React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("div", {
     className: "cp-linha"
-  }, React.createElement("input", {
+  }, /*#__PURE__*/React.createElement("input", {
     className: "cp-input",
     value: eNome,
     onChange: ev => setENome(ev.target.value),
     placeholder: "Outro item que não pode faltar"
-  }), React.createElement("input", {
+  }), /*#__PURE__*/React.createElement("input", {
     className: "cp-input",
     value: eEmb,
     onChange: ev => setEEmb(ev.target.value),
     placeholder: "Embalagem (opcional)"
-  })), React.createElement("div", {
+  })), /*#__PURE__*/React.createElement("div", {
     className: "cp-linha"
-  }, React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("span", {
     className: "cp-rot"
-  }, "Ter em casa"), React.createElement(Contador, {
+  }, "Ter em casa"), /*#__PURE__*/React.createElement(Contador, {
     valor: eQ,
     inteiro: true,
     rotulo: "quanto ter",
     onChange: setEQ
-  }), React.createElement("select", {
+  }), /*#__PURE__*/React.createElement("select", {
     className: "cp-select",
     value: eUn,
     onChange: ev => setEUn(ev.target.value),
     "aria-label": "Unidade"
-  }, UNIDADES.map(u => React.createElement("option", {
+  }, UNIDADES.map(u => /*#__PURE__*/React.createElement("option", {
     key: u
-  }, u)))), React.createElement("button", {
+  }, u)))), /*#__PURE__*/React.createElement("button", {
     type: "submit",
     className: "cc-btn cc-btn-primario",
     disabled: !eNome.trim()
-  }, React.createElement(Icon, {
+  }, /*#__PURE__*/React.createElement(Icon, {
     nome: "plus",
     size: 15
-  }), " Adicionar essencial")), React.createElement("div", {
+  }), " Adicionar essencial")), /*#__PURE__*/React.createElement("div", {
     className: "cc-mais-dica"
-  }, "Já vem com a cesta básica para 4 adultos por mês (base aproximada: cesta do DIEESE para o Sudeste × 4, arredondada para embalagens comuns). Fechados e abertos são os mesmos da aba Despensa. Itens abertos contam como \"em casa\"."), React.createElement("div", {
+  }, "Já vem com a cesta básica para 4 adultos por mês (base aproximada: cesta do DIEESE para o Sudeste × 4, arredondada para embalagens comuns). Fechados e abertos são os mesmos da aba Despensa. Itens abertos contam como \"em casa\"."), /*#__PURE__*/React.createElement("div", {
     className: "cp-acoes"
-  }, React.createElement("button", {
+  }, /*#__PURE__*/React.createElement("button", {
     className: "cc-btn cc-btn-secundario",
     onClick: () => {
       if (window.confirm("Voltar os essenciais para a cesta básica? Itens que você adicionou serão apagados.")) setEssenciais(cestaPadrao());
     }
-  }, "Restaurar cesta básica"), React.createElement("button", {
+  }, "Restaurar cesta básica"), /*#__PURE__*/React.createElement("button", {
     className: "cc-btn cc-btn-secundario cc-btn-perigo",
     onClick: () => {
       if (essenciais.length && window.confirm("Apagar todos os essenciais?")) setEssenciais([]);
@@ -1646,94 +1704,94 @@ function TabInicio(props) {
     mesLabel,
     verTodosVencimentos
   } = props;
-  return React.createElement(React.Fragment, null, React.createElement("section", {
+  return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("section", {
     className: "cc-resumo-card"
-  }, React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("div", {
     className: "cc-resumo-topo"
-  }, React.createElement("div", null, React.createElement("p", {
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("p", {
     className: "cc-resumo-rotulo"
-  }, "Total do mês"), React.createElement("p", {
+  }, "Total do mês"), /*#__PURE__*/React.createElement("p", {
     className: "cc-resumo-valor"
-  }, fmtBRL(resumo.total)), React.createElement("p", {
+  }, fmtBRL(resumo.total)), /*#__PURE__*/React.createElement("p", {
     className: "cc-resumo-sub"
-  }, "Despesas de ", mesLabel)), React.createElement(Sparkline, {
+  }, "Despesas de ", mesLabel)), /*#__PURE__*/React.createElement(Sparkline, {
     valores: serieMeses.map(s => s.total)
-  }))), React.createElement("section", {
+  }))), /*#__PURE__*/React.createElement("section", {
     className: "cc-chips"
-  }, React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("div", {
     className: "cc-chip"
-  }, React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("span", {
     className: "cc-chip-rotulo"
-  }, "Pago"), React.createElement("span", {
+  }, "Pago"), /*#__PURE__*/React.createElement("span", {
     className: "cc-chip-valor pago"
-  }, fmtBRL(resumo.pago)), React.createElement("span", {
+  }, fmtBRL(resumo.pago)), /*#__PURE__*/React.createElement("span", {
     className: "cc-chip-icone pago"
-  }, React.createElement(Icon, {
+  }, /*#__PURE__*/React.createElement(Icon, {
     nome: "check",
     size: 13
-  }))), React.createElement("div", {
+  }))), /*#__PURE__*/React.createElement("div", {
     className: "cc-chip"
-  }, React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("span", {
     className: "cc-chip-rotulo"
-  }, "A pagar"), React.createElement("span", {
+  }, "A pagar"), /*#__PURE__*/React.createElement("span", {
     className: "cc-chip-valor pendente"
-  }, fmtBRL(resumo.pendente)), React.createElement("span", {
+  }, fmtBRL(resumo.pendente)), /*#__PURE__*/React.createElement("span", {
     className: "cc-chip-icone pendente"
-  }, React.createElement(Icon, {
+  }, /*#__PURE__*/React.createElement(Icon, {
     nome: "clock",
     size: 13
-  }))), React.createElement("div", {
+  }))), /*#__PURE__*/React.createElement("div", {
     className: "cc-chip"
-  }, React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("span", {
     className: "cc-chip-rotulo"
-  }, "Atrasado"), React.createElement("span", {
+  }, "Atrasado"), /*#__PURE__*/React.createElement("span", {
     className: "cc-chip-valor atrasado"
-  }, fmtBRL(resumo.atrasado)), React.createElement("span", {
+  }, fmtBRL(resumo.atrasado)), /*#__PURE__*/React.createElement("span", {
     className: "cc-chip-icone atrasado"
-  }, React.createElement(Icon, {
+  }, /*#__PURE__*/React.createElement(Icon, {
     nome: "alert",
     size: 13
-  })))), proximosVencimentos.length > 0 && React.createElement("section", {
+  })))), proximosVencimentos.length > 0 && /*#__PURE__*/React.createElement("section", {
     className: "cc-secao"
-  }, React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("div", {
     className: "cc-secao-topo"
-  }, React.createElement("h2", null, "Próximos vencimentos"), React.createElement("button", {
+  }, /*#__PURE__*/React.createElement("h2", null, "Próximos vencimentos"), /*#__PURE__*/React.createElement("button", {
     className: "cc-link",
     onClick: verTodosVencimentos
-  }, "Ver todos")), React.createElement("div", {
+  }, "Ver todos")), /*#__PURE__*/React.createElement("div", {
     className: "cc-vencimentos-scroll"
   }, proximosVencimentos.map(item => {
     const cat = catById(item.categoria);
-    return React.createElement("div", {
+    return /*#__PURE__*/React.createElement("div", {
       key: item.key,
       className: "cc-vencimento-card",
       onClick: () => setExpanded(item.key)
-    }, React.createElement("span", {
+    }, /*#__PURE__*/React.createElement("span", {
       className: "cc-icone-badge sm",
       style: {
         "--cor": cat.cor
       }
-    }, cat.emoji), React.createElement("span", {
+    }, cat.emoji), /*#__PURE__*/React.createElement("span", {
       className: "cc-vencimento-dia"
-    }, rotuloRelativo(item.vencimento)), React.createElement("span", {
+    }, rotuloRelativo(item.vencimento)), /*#__PURE__*/React.createElement("span", {
       className: "cc-vencimento-nome"
-    }, cat.nome), React.createElement("span", {
+    }, cat.nome), /*#__PURE__*/React.createElement("span", {
       className: "cc-vencimento-valor"
     }, fmtBRL(item.valor)));
-  }))), React.createElement("section", {
+  }))), /*#__PURE__*/React.createElement("section", {
     className: "cc-secao"
-  }, React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("div", {
     className: "cc-secao-topo"
-  }, React.createElement("h2", null, "Todas as contas")), React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("h2", null, "Todas as contas")), /*#__PURE__*/React.createElement("div", {
     className: "cc-filtros"
-  }, React.createElement(Dropdown, {
+  }, /*#__PURE__*/React.createElement(Dropdown, {
     valor: filtroCategoria,
     onChange: setFiltroCategoria,
     opcoes: [{
       id: "todas",
       nome: "Todas"
     }, ...CATEGORIAS]
-  }), React.createElement(Dropdown, {
+  }), /*#__PURE__*/React.createElement(Dropdown, {
     valor: filtroStatus,
     onChange: setFiltroStatus,
     opcoes: [{
@@ -1749,24 +1807,24 @@ function TabInicio(props) {
       id: "atrasado",
       nome: "Atrasado"
     }]
-  }), React.createElement("button", {
+  }), /*#__PURE__*/React.createElement("button", {
     className: "cc-icon-btn bordado",
     "aria-label": "Buscar",
     onClick: () => setBuscaAberta(v => !v)
-  }, React.createElement(Icon, {
+  }, /*#__PURE__*/React.createElement(Icon, {
     nome: "search",
     size: 15
-  }))), buscaAberta && React.createElement("input", {
+  }))), buscaAberta && /*#__PURE__*/React.createElement("input", {
     className: "cc-busca-input",
     autoFocus: true,
     placeholder: "Buscar por categoria ou empresa…",
     value: busca,
     onChange: e => setBusca(e.target.value)
-  }), listaVisivel.length === 0 && React.createElement("div", {
+  }), listaVisivel.length === 0 && /*#__PURE__*/React.createElement("div", {
     className: "cc-vazio"
-  }, React.createElement("p", null, "Nenhuma conta encontrada."), React.createElement("p", {
+  }, /*#__PURE__*/React.createElement("p", null, "Nenhuma conta encontrada."), /*#__PURE__*/React.createElement("p", {
     className: "cc-vazio-sub"
-  }, "Toque em \"+\" para adicionar uma conta fixa ou uma despesa avulsa.")), listaVisivel.map(item => React.createElement(ContaCard, {
+  }, "Toque em \"+\" para adicionar uma conta fixa ou uma despesa avulsa.")), listaVisivel.map(item => /*#__PURE__*/React.createElement(ContaCard, {
     key: item.key,
     item: item,
     status: statusDe(item),
@@ -1776,7 +1834,7 @@ function TabInicio(props) {
     onDesmarcarPago: () => desmarcarPago(item),
     onEditar: () => editar(item),
     onExcluir: () => excluirItem(item)
-  })), !mostrarTudo && totalFiltrado > listaVisivel.length && React.createElement("button", {
+  })), !mostrarTudo && totalFiltrado > listaVisivel.length && /*#__PURE__*/React.createElement("button", {
     className: "cc-ver-todas",
     onClick: () => setMostrarTudo(true)
   }, "Ver todas as contas")));
@@ -1792,65 +1850,65 @@ function ContaCard({
   onExcluir
 }) {
   const cat = catById(item.categoria);
-  return React.createElement("article", {
+  return /*#__PURE__*/React.createElement("article", {
     className: `cc-card ${aberto ? "aberto" : ""}`
-  }, React.createElement("button", {
+  }, /*#__PURE__*/React.createElement("button", {
     className: "cc-card-topo",
     onClick: onToggle,
     "aria-expanded": aberto
-  }, React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("span", {
     className: "cc-icone-badge",
     style: {
       "--cor": cat.cor
     }
-  }, cat.emoji), React.createElement("span", {
+  }, cat.emoji), /*#__PURE__*/React.createElement("span", {
     className: "cc-card-corpo"
-  }, React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("span", {
     className: "cc-card-linha"
-  }, React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("span", {
     className: "cc-card-titulo"
-  }, cat.nome), React.createElement("span", {
+  }, cat.nome), /*#__PURE__*/React.createElement("span", {
     className: `cc-status cc-status-${status}`
-  }, status === "pago" ? "PAGO" : status === "atrasado" ? "ATRASADO" : "A PAGAR")), React.createElement("span", {
+  }, status === "pago" ? "PAGO" : status === "atrasado" ? "ATRASADO" : "A PAGAR")), /*#__PURE__*/React.createElement("span", {
     className: "cc-card-linha"
-  }, React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("span", {
     className: "cc-card-subtitulo"
-  }, item.empresa || "—"), React.createElement("span", {
+  }, item.empresa || "—"), /*#__PURE__*/React.createElement("span", {
     className: "cc-card-valor"
-  }, fmtBRL(item.valor))), React.createElement("span", {
+  }, fmtBRL(item.valor))), /*#__PURE__*/React.createElement("span", {
     className: "cc-card-linha"
-  }, React.createElement("span", null), React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("span", null), /*#__PURE__*/React.createElement("span", {
     className: "cc-card-data"
-  }, item.pago ? `Pago em: ${item.dataPagamento.split("-").reverse().join("/")}` : `Vencimento: ${item.vencimento.split("-").reverse().join("/")}`))), React.createElement("span", {
+  }, item.pago ? `Pago em: ${item.dataPagamento.split("-").reverse().join("/")}` : `Vencimento: ${item.vencimento.split("-").reverse().join("/")}`))), /*#__PURE__*/React.createElement("span", {
     className: "cc-card-chevron"
-  }, React.createElement(Icon, {
+  }, /*#__PURE__*/React.createElement(Icon, {
     nome: "chevronRight",
     size: 16
-  }))), aberto && React.createElement("div", {
+  }))), aberto && /*#__PURE__*/React.createElement("div", {
     className: "cc-card-detalhe"
-  }, React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("div", {
     className: "cc-detalhe-acoes"
-  }, !item.pago ? React.createElement("button", {
+  }, !item.pago ? /*#__PURE__*/React.createElement("button", {
     className: "cc-btn cc-btn-primario",
     onClick: onMarcarPago
-  }, React.createElement(Icon, {
+  }, /*#__PURE__*/React.createElement(Icon, {
     nome: "check",
     size: 15
-  }), " Marcar como pago") : React.createElement("button", {
+  }), " Marcar como pago") : /*#__PURE__*/React.createElement("button", {
     className: "cc-btn cc-btn-secundario",
     onClick: onDesmarcarPago
-  }, "Desfazer pagamento"), React.createElement("button", {
+  }, "Desfazer pagamento"), /*#__PURE__*/React.createElement("button", {
     className: "cc-btn cc-btn-icone",
     "aria-label": "Editar",
     onClick: onEditar
-  }, React.createElement(Icon, {
+  }, /*#__PURE__*/React.createElement(Icon, {
     nome: "pencil",
     size: 15
-  })), React.createElement("button", {
+  })), /*#__PURE__*/React.createElement("button", {
     className: "cc-btn cc-btn-icone cc-btn-perigo",
     "aria-label": "Excluir",
     onClick: onExcluir
-  }, React.createElement(Icon, {
+  }, /*#__PURE__*/React.createElement(Icon, {
     nome: "trash",
     size: 15
   })))));
@@ -1876,20 +1934,20 @@ function TabCalendario({
   for (let i = 0; i < primeiroDiaSemana; i++) celulas.push(null);
   for (let d = 1; d <= dim; d++) celulas.push(d);
   const itensDoDia = diaSelecionado ? porDia[diaSelecionado] || [] : [];
-  return React.createElement("section", {
+  return /*#__PURE__*/React.createElement("section", {
     className: "cc-secao"
-  }, React.createElement("h2", {
+  }, /*#__PURE__*/React.createElement("h2", {
     style: {
       marginBottom: 10
     }
-  }, MESES[cursor.m], " ", cursor.y), React.createElement("div", {
+  }, MESES[cursor.m], " ", cursor.y), /*#__PURE__*/React.createElement("div", {
     className: "cc-cal-semana"
-  }, DIAS_SEMANA.map((d, i) => React.createElement("span", {
+  }, DIAS_SEMANA.map((d, i) => /*#__PURE__*/React.createElement("span", {
     key: i
-  }, d))), React.createElement("div", {
+  }, d))), /*#__PURE__*/React.createElement("div", {
     className: "cc-cal-grid"
   }, celulas.map((d, i) => {
-    if (!d) return React.createElement("span", {
+    if (!d) return /*#__PURE__*/React.createElement("span", {
       key: i,
       className: "cc-cal-vazio"
     });
@@ -1900,38 +1958,38 @@ function TabCalendario({
       if (s === "atrasado") pior = "atrasado";else if (s === "pendente" && pior !== "atrasado") pior = "pendente";else if (s === "pago" && pior === "") pior = "pago";
     });
     const isHoje = `${cursor.y}-${pad2(cursor.m + 1)}-${pad2(d)}` === todayISO();
-    return React.createElement("button", {
+    return /*#__PURE__*/React.createElement("button", {
       key: i,
       className: `cc-cal-dia ${diaSelecionado === d ? "selecionado" : ""} ${isHoje ? "hoje" : ""}`,
       onClick: () => setDiaSelecionado(diaSelecionado === d ? null : d)
-    }, React.createElement("span", null, d), pior && React.createElement("span", {
+    }, /*#__PURE__*/React.createElement("span", null, d), pior && /*#__PURE__*/React.createElement("span", {
       className: `cc-cal-dot ${pior}`
     }));
-  })), diaSelecionado && React.createElement("div", {
+  })), diaSelecionado && /*#__PURE__*/React.createElement("div", {
     className: "cc-cal-lista"
-  }, React.createElement("p", {
+  }, /*#__PURE__*/React.createElement("p", {
     className: "cc-cal-lista-titulo"
-  }, "Dia ", diaSelecionado), itensDoDia.length === 0 && React.createElement("p", {
+  }, "Dia ", diaSelecionado), itensDoDia.length === 0 && /*#__PURE__*/React.createElement("p", {
     className: "cc-vazio-sub"
   }, "Nenhuma conta neste dia."), itensDoDia.map(item => {
     const cat = catById(item.categoria);
     const status = statusDe(item);
-    return React.createElement("div", {
+    return /*#__PURE__*/React.createElement("div", {
       key: item.key,
       className: "cc-vencimento-card estatica"
-    }, React.createElement("span", {
+    }, /*#__PURE__*/React.createElement("span", {
       className: "cc-icone-badge sm",
       style: {
         "--cor": cat.cor
       }
-    }, cat.emoji), React.createElement("span", {
+    }, cat.emoji), /*#__PURE__*/React.createElement("span", {
       className: "cc-vencimento-nome"
-    }, cat.nome), React.createElement("span", {
+    }, cat.nome), /*#__PURE__*/React.createElement("span", {
       className: `cc-status cc-status-${status}`,
       style: {
         marginLeft: "auto"
       }
-    }, status === "pago" ? "PAGO" : status === "atrasado" ? "ATRASADO" : "A PAGAR"), React.createElement("span", {
+    }, status === "pago" ? "PAGO" : status === "atrasado" ? "ATRASADO" : "A PAGAR"), /*#__PURE__*/React.createElement("span", {
       className: "cc-vencimento-valor"
     }, fmtBRL(item.valor)));
   })));
@@ -1954,49 +2012,49 @@ function TabRelatorios({
       pct: valor / total * 100
     })).sort((a, b) => b.valor - a.valor);
   }, [itensDoMes]);
-  return React.createElement(React.Fragment, null, React.createElement("section", {
+  return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("section", {
     className: "cc-secao"
-  }, React.createElement("h2", null, "Últimos 6 meses"), React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("h2", null, "Últimos 6 meses"), /*#__PURE__*/React.createElement("div", {
     className: "cc-barras"
-  }, serieMeses.map((s, i) => React.createElement("div", {
+  }, serieMeses.map((s, i) => /*#__PURE__*/React.createElement("div", {
     key: i,
     className: "cc-barra-col"
-  }, React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("div", {
     className: "cc-barra-trilho"
-  }, React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("div", {
     className: "cc-barra-fill",
     style: {
       height: `${s.total / max * 100}%`
     }
-  })), React.createElement("span", {
+  })), /*#__PURE__*/React.createElement("span", {
     className: "cc-barra-label"
-  }, MESES_ABREV[s.m]))))), React.createElement("section", {
+  }, MESES_ABREV[s.m]))))), /*#__PURE__*/React.createElement("section", {
     className: "cc-secao"
-  }, React.createElement("h2", null, "Por categoria em ", MESES[cursor.m].toLowerCase()), porCategoria.length === 0 && React.createElement("p", {
+  }, /*#__PURE__*/React.createElement("h2", null, "Por categoria em ", MESES[cursor.m].toLowerCase()), porCategoria.length === 0 && /*#__PURE__*/React.createElement("p", {
     className: "cc-vazio-sub"
   }, "Nenhuma despesa neste mês."), porCategoria.map(({
     cat,
     valor,
     pct
-  }) => React.createElement("div", {
+  }) => /*#__PURE__*/React.createElement("div", {
     key: cat.id,
     className: "cc-cat-linha"
-  }, React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("span", {
     className: "cc-icone-badge sm",
     style: {
       "--cor": cat.cor
     }
-  }, cat.emoji), React.createElement("span", {
+  }, cat.emoji), /*#__PURE__*/React.createElement("span", {
     className: "cc-cat-nome"
-  }, cat.nome), React.createElement("span", {
+  }, cat.nome), /*#__PURE__*/React.createElement("span", {
     className: "cc-cat-barra-trilho"
-  }, React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("span", {
     className: "cc-cat-barra-fill",
     style: {
       width: `${pct}%`,
       background: cat.cor
     }
-  })), React.createElement("span", {
+  })), /*#__PURE__*/React.createElement("span", {
     className: "cc-cat-valor"
   }, fmtBRL(valor))))));
 }
@@ -2012,35 +2070,673 @@ function TabCategorias({
       qtd: itens.length
     };
   }), [itensDoMes]);
-  return React.createElement("section", {
+  return /*#__PURE__*/React.createElement("section", {
     className: "cc-secao"
-  }, React.createElement("h2", null, "Categorias"), dados.map(({
+  }, /*#__PURE__*/React.createElement("h2", null, "Categorias"), dados.map(({
     cat,
     total,
     qtd
-  }) => React.createElement("button", {
+  }) => /*#__PURE__*/React.createElement("button", {
     key: cat.id,
     className: "cc-cat-card",
     onClick: () => onAbrirCategoria(cat.id)
-  }, React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("span", {
     className: "cc-icone-badge",
     style: {
       "--cor": cat.cor
     }
-  }, cat.emoji), React.createElement("span", {
+  }, cat.emoji), /*#__PURE__*/React.createElement("span", {
     className: "cc-cat-card-info"
-  }, React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("span", {
     className: "cc-card-titulo"
-  }, cat.nome), React.createElement("span", {
+  }, cat.nome), /*#__PURE__*/React.createElement("span", {
     className: "cc-card-subtitulo"
-  }, qtd, " ", qtd === 1 ? "conta" : "contas", " este mês")), React.createElement("span", {
+  }, qtd, " ", qtd === 1 ? "conta" : "contas", " este mês")), /*#__PURE__*/React.createElement("span", {
     className: "cc-card-valor"
-  }, fmtBRL(total)), React.createElement("span", {
+  }, fmtBRL(total)), /*#__PURE__*/React.createElement("span", {
     className: "cc-card-chevron"
-  }, React.createElement(Icon, {
+  }, /*#__PURE__*/React.createElement(Icon, {
     nome: "chevronRight",
     size: 16
   })))));
+}
+
+/* ---------- Senhas: cofre criptografado, guardado só neste aparelho ---------- */
+const COFRE_KEY = "controle-casa:cofre";
+const COFRE_ITER = 310000;
+const BLOQUEIO_MS = 3 * 60 * 1000; // bloqueia sozinho depois de 3 min sem mexer
+const paraB64 = buf => {
+  const b = new Uint8Array(buf);
+  let s = "";
+  for (let i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
+  return btoa(s);
+};
+const deB64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function derivarChave(senha, sal, iter) {
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(senha), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({
+    name: "PBKDF2",
+    salt: sal,
+    iterations: iter,
+    hash: "SHA-256"
+  }, base, {
+    name: "AES-GCM",
+    length: 256
+  }, false, ["encrypt", "decrypt"]);
+}
+async function trancarCofre(chave, sal, iter, itens) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const dados = await crypto.subtle.encrypt({
+    name: "AES-GCM",
+    iv
+  }, chave, new TextEncoder().encode(JSON.stringify(itens)));
+  return {
+    v: 1,
+    iter,
+    sal: paraB64(sal),
+    iv: paraB64(iv),
+    dados: paraB64(dados)
+  };
+}
+async function abrirCofre(senha, cofre) {
+  const sal = deB64(cofre.sal);
+  const chave = await derivarChave(senha, sal, cofre.iter);
+  const txt = await crypto.subtle.decrypt({
+    name: "AES-GCM",
+    iv: deB64(cofre.iv)
+  }, chave, deB64(cofre.dados));
+  return {
+    chave,
+    sal,
+    itens: JSON.parse(new TextDecoder().decode(txt))
+  };
+}
+function gerarSenha(tam = 14) {
+  const letras = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*?";
+  const r = crypto.getRandomValues(new Uint32Array(tam));
+  return Array.from(r, n => letras[n % letras.length]).join("");
+}
+function TabSenhas({
+  avisar
+}) {
+  const [cofre, setCofre] = useState(() => storage.get(COFRE_KEY));
+  const [sessao, setSessao] = useState(null); // { chave, sal, iter } quando desbloqueado
+  const [itens, setItens] = useState([]);
+  const [visiveis, setVisiveis] = useState({});
+  const [busca, setBusca] = useState("");
+  const [sheet, setSheet] = useState(null);
+  const [ocupado, setOcupado] = useState(false);
+  const [erro, setErro] = useState("");
+  const [s1, setS1] = useState("");
+  const [s2, setS2] = useState("");
+  const arquivoRef = useRef(null);
+  const bloquear = useCallback(() => {
+    setSessao(null);
+    setItens([]);
+    setVisiveis({});
+    setSheet(null);
+    setS1("");
+    setS2("");
+  }, []);
+
+  // bloqueia ao sair do app e depois de um tempo parado
+  useEffect(() => {
+    if (!sessao) return;
+    let t = setTimeout(bloquear, BLOQUEIO_MS);
+    const mexeu = () => {
+      clearTimeout(t);
+      t = setTimeout(bloquear, BLOQUEIO_MS);
+    };
+    const sumiu = () => {
+      if (document.hidden) bloquear();
+    };
+    ["pointerdown", "keydown", "scroll"].forEach(e => window.addEventListener(e, mexeu, true));
+    document.addEventListener("visibilitychange", sumiu);
+    return () => {
+      clearTimeout(t);
+      ["pointerdown", "keydown", "scroll"].forEach(e => window.removeEventListener(e, mexeu, true));
+      document.removeEventListener("visibilitychange", sumiu);
+    };
+  }, [sessao, bloquear]);
+  const salvar = async (novos, s = sessao) => {
+    const c = await trancarCofre(s.chave, s.sal, s.iter, novos);
+    storage.set(COFRE_KEY, c);
+    setCofre(c);
+    setItens(novos);
+  };
+  if (!window.crypto || !crypto.subtle) {
+    return /*#__PURE__*/React.createElement("section", {
+      className: "cc-secao"
+    }, /*#__PURE__*/React.createElement("h2", null, "Senhas"), /*#__PURE__*/React.createElement("div", {
+      className: "cc-mais-dica"
+    }, "Este navegador não tem a proteção necessária. Abra o app pelo endereço https:// do GitHub Pages."));
+  }
+
+  /* ----- primeira vez: criar a senha de acesso ----- */
+  if (!cofre) {
+    const criar = async e => {
+      e.preventDefault();
+      setErro("");
+      if (s1.length < 4) return setErro("Use pelo menos 4 caracteres.");
+      if (s1 !== s2) return setErro("As duas senhas não estão iguais.");
+      setOcupado(true);
+      try {
+        const sal = crypto.getRandomValues(new Uint8Array(16));
+        const chave = await derivarChave(s1, sal, COFRE_ITER);
+        const s = {
+          chave,
+          sal,
+          iter: COFRE_ITER
+        };
+        await salvar([], s);
+        setSessao(s);
+        setS1("");
+        setS2("");
+        avisar("Cofre criado");
+      } catch (err) {
+        setErro("Não deu para criar o cofre.");
+      }
+      setOcupado(false);
+    };
+    return /*#__PURE__*/React.createElement("section", {
+      className: "cc-secao"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "cs-cadeado"
+    }, /*#__PURE__*/React.createElement(Icon, {
+      nome: "lock",
+      size: 30
+    })), /*#__PURE__*/React.createElement("h2", {
+      style: {
+        textAlign: "center"
+      }
+    }, "Crie sua senha de acesso"), /*#__PURE__*/React.createElement("form", {
+      className: "cc-form",
+      onSubmit: criar
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "cc-campo"
+    }, /*#__PURE__*/React.createElement("label", {
+      htmlFor: "cs1"
+    }, "Senha de acesso"), /*#__PURE__*/React.createElement("input", {
+      id: "cs1",
+      type: "password",
+      autoComplete: "new-password",
+      value: s1,
+      onChange: e => setS1(e.target.value)
+    })), /*#__PURE__*/React.createElement("div", {
+      className: "cc-campo"
+    }, /*#__PURE__*/React.createElement("label", {
+      htmlFor: "cs2"
+    }, "Repita a senha"), /*#__PURE__*/React.createElement("input", {
+      id: "cs2",
+      type: "password",
+      autoComplete: "new-password",
+      value: s2,
+      onChange: e => setS2(e.target.value)
+    })), erro && /*#__PURE__*/React.createElement("div", {
+      className: "cs-erro"
+    }, erro), /*#__PURE__*/React.createElement("button", {
+      type: "submit",
+      className: "cc-btn cc-btn-primario",
+      style: {
+        width: "100%",
+        marginTop: 6
+      },
+      disabled: ocupado
+    }, ocupado ? "Criando…" : "Criar cofre")), /*#__PURE__*/React.createElement("div", {
+      className: "cc-mais-dica"
+    }, "Pode ser a mesma senha ou PIN que você usa no tablet — é só digitar ela aqui. ", /*#__PURE__*/React.createElement("b", null, "Se esquecer essa senha, não tem como recuperar"), " as senhas guardadas."));
+  }
+
+  /* ----- bloqueado: pedir a senha ----- */
+  if (!sessao) {
+    const entrar = async e => {
+      e.preventDefault();
+      if (!s1) return;
+      setErro("");
+      setOcupado(true);
+      try {
+        const r = await abrirCofre(s1, cofre);
+        setSessao({
+          chave: r.chave,
+          sal: r.sal,
+          iter: cofre.iter
+        });
+        setItens(r.itens);
+        setS1("");
+      } catch (err) {
+        setErro("Senha errada.");
+        setS1("");
+      }
+      setOcupado(false);
+    };
+    return /*#__PURE__*/React.createElement("section", {
+      className: "cc-secao"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "cs-cadeado"
+    }, /*#__PURE__*/React.createElement(Icon, {
+      nome: "lock",
+      size: 30
+    })), /*#__PURE__*/React.createElement("h2", {
+      style: {
+        textAlign: "center"
+      }
+    }, "Senhas bloqueadas"), /*#__PURE__*/React.createElement("form", {
+      className: "cc-form",
+      onSubmit: entrar
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "cc-campo"
+    }, /*#__PURE__*/React.createElement("label", {
+      htmlFor: "csE"
+    }, "Senha de acesso"), /*#__PURE__*/React.createElement("input", {
+      id: "csE",
+      type: "password",
+      autoComplete: "current-password",
+      autoFocus: true,
+      value: s1,
+      onChange: e => setS1(e.target.value)
+    })), erro && /*#__PURE__*/React.createElement("div", {
+      className: "cs-erro"
+    }, erro), /*#__PURE__*/React.createElement("button", {
+      type: "submit",
+      className: "cc-btn cc-btn-primario",
+      style: {
+        width: "100%",
+        marginTop: 6
+      },
+      disabled: ocupado || !s1
+    }, ocupado ? "Abrindo…" : "Desbloquear")));
+  }
+
+  /* ----- desbloqueado ----- */
+  const copiar = async (txt, oque) => {
+    try {
+      await navigator.clipboard.writeText(txt);
+      avisar(`${oque} copiado`);
+    } catch (e) {
+      avisar("Não deu para copiar");
+    }
+  };
+  const salvarItem = async f => {
+    const novos = sheet.item ? itens.map(i => i.id === sheet.item.id ? {
+      ...i,
+      ...f
+    } : i) : [...itens, {
+      id: uid(),
+      ...f
+    }];
+    novos.sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+    await salvar(novos);
+    setSheet(null);
+    avisar("Salvo");
+  };
+  const excluir = async it => {
+    if (!window.confirm(`Apagar a senha de "${it.nome}"?`)) return;
+    await salvar(itens.filter(i => i.id !== it.id));
+    avisar("Apagada");
+  };
+  const exportar = () => {
+    const blob = new Blob([JSON.stringify({
+      app: "controle-casa-senhas",
+      ...cofre
+    })], {
+      type: "application/json"
+    });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `senhas-backup-${hojeLocal()}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    avisar("Cópia baixada (protegida pela sua senha)");
+  };
+  const importar = e => {
+    const arq = e.target.files && e.target.files[0];
+    e.target.value = "";
+    if (!arq) return;
+    const leitor = new FileReader();
+    leitor.onload = () => {
+      try {
+        const c = JSON.parse(leitor.result);
+        if (c.app !== "controle-casa-senhas" || !c.dados) throw new Error();
+        if (!window.confirm("Trocar as senhas deste aparelho pelas da cópia? Para abrir, vai pedir a senha de acesso da cópia.")) return;
+        const {
+          app,
+          ...resto
+        } = c;
+        storage.set(COFRE_KEY, resto);
+        setCofre(resto);
+        bloquear();
+      } catch (err) {
+        avisar("Arquivo inválido");
+      }
+    };
+    leitor.readAsText(arq);
+  };
+  const q = chaveNome(busca);
+  const lista = q ? itens.filter(i => chaveNome(`${i.nome} ${i.usuario} ${i.obs || ""}`).includes(q)) : itens;
+  return /*#__PURE__*/React.createElement("section", {
+    className: "cc-secao"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "cc-secao-topo"
+  }, /*#__PURE__*/React.createElement("h2", null, "Senhas"), /*#__PURE__*/React.createElement("button", {
+    className: "cc-btn",
+    onClick: bloquear
+  }, /*#__PURE__*/React.createElement(Icon, {
+    nome: "lock",
+    size: 15
+  }), " Bloquear")), itens.length > 3 && /*#__PURE__*/React.createElement("div", {
+    className: "cc-campo",
+    style: {
+      marginBottom: 12
+    }
+  }, /*#__PURE__*/React.createElement("input", {
+    placeholder: "Buscar…",
+    value: busca,
+    onChange: e => setBusca(e.target.value)
+  })), !itens.length && /*#__PURE__*/React.createElement("div", {
+    className: "cc-vazio"
+  }, /*#__PURE__*/React.createElement("p", null, "Nenhuma senha guardada ainda."), /*#__PURE__*/React.createElement("p", {
+    className: "cc-vazio-sub"
+  }, "Toque em \"Adicionar senha\".")), itens.length > 0 && !lista.length && /*#__PURE__*/React.createElement("div", {
+    className: "cc-vazio"
+  }, /*#__PURE__*/React.createElement("p", {
+    className: "cc-vazio-sub"
+  }, "Nada encontrado.")), lista.map(it => {
+    const ver = !!visiveis[it.id];
+    return /*#__PURE__*/React.createElement("div", {
+      key: it.id,
+      className: "cc-card cs-item"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "cs-item-topo"
+    }, /*#__PURE__*/React.createElement("strong", {
+      className: "cc-card-titulo"
+    }, it.nome), /*#__PURE__*/React.createElement("div", {
+      className: "cs-acoes"
+    }, /*#__PURE__*/React.createElement("button", {
+      className: "cs-mini",
+      "aria-label": "Editar",
+      onClick: () => setSheet({
+        item: it
+      })
+    }, /*#__PURE__*/React.createElement(Icon, {
+      nome: "pencil",
+      size: 15
+    })), /*#__PURE__*/React.createElement("button", {
+      className: "cs-mini perigo",
+      "aria-label": "Apagar",
+      onClick: () => excluir(it)
+    }, /*#__PURE__*/React.createElement(Icon, {
+      nome: "trash",
+      size: 15
+    })))), it.usuario && /*#__PURE__*/React.createElement("div", {
+      className: "cs-linha"
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "cs-rotulo"
+    }, "E-mail"), /*#__PURE__*/React.createElement("span", {
+      className: "cs-valor"
+    }, it.usuario), /*#__PURE__*/React.createElement("button", {
+      className: "cs-mini",
+      "aria-label": "Copiar e-mail",
+      onClick: () => copiar(it.usuario, "E-mail")
+    }, /*#__PURE__*/React.createElement(Icon, {
+      nome: "copy",
+      size: 15
+    }))), /*#__PURE__*/React.createElement("div", {
+      className: "cs-linha"
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "cs-rotulo"
+    }, "Senha"), /*#__PURE__*/React.createElement("span", {
+      className: "cs-valor cs-mono"
+    }, ver ? it.senha : "••••••••"), /*#__PURE__*/React.createElement("button", {
+      className: "cs-mini",
+      "aria-label": ver ? "Esconder senha" : "Mostrar senha",
+      onClick: () => setVisiveis(v => ({
+        ...v,
+        [it.id]: !ver
+      }))
+    }, /*#__PURE__*/React.createElement(Icon, {
+      nome: ver ? "eyeOff" : "eye",
+      size: 15
+    })), /*#__PURE__*/React.createElement("button", {
+      className: "cs-mini",
+      "aria-label": "Copiar senha",
+      onClick: () => copiar(it.senha, "Senha")
+    }, /*#__PURE__*/React.createElement(Icon, {
+      nome: "copy",
+      size: 15
+    }))), it.obs && /*#__PURE__*/React.createElement("div", {
+      className: "cs-obs"
+    }, it.obs));
+  }), /*#__PURE__*/React.createElement("button", {
+    className: "cc-btn cc-btn-primario",
+    style: {
+      width: "100%",
+      marginTop: 6
+    },
+    onClick: () => setSheet({})
+  }, /*#__PURE__*/React.createElement(Icon, {
+    nome: "plus",
+    size: 16
+  }), " Adicionar senha"), /*#__PURE__*/React.createElement("div", {
+    className: "cs-extras"
+  }, /*#__PURE__*/React.createElement("button", {
+    className: "cc-btn",
+    onClick: () => setSheet({
+      trocar: true
+    })
+  }, /*#__PURE__*/React.createElement(Icon, {
+    nome: "lock",
+    size: 14
+  }), " Trocar senha de acesso"), /*#__PURE__*/React.createElement("button", {
+    className: "cc-btn",
+    onClick: exportar
+  }, "Baixar cópia de segurança"), /*#__PURE__*/React.createElement("button", {
+    className: "cc-btn",
+    onClick: () => arquivoRef.current && arquivoRef.current.click()
+  }, "Restaurar cópia"), /*#__PURE__*/React.createElement("input", {
+    ref: arquivoRef,
+    type: "file",
+    accept: ".json,application/json",
+    style: {
+      display: "none"
+    },
+    onChange: importar
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "cc-mais-dica"
+  }, "As senhas ficam só neste tablet, trancadas com a sua senha de acesso (nada vai pro GitHub). Bloqueia sozinho quando você sai do app ou fica 3 minutos sem mexer. Se limpar os dados do navegador, elas somem — por isso baixe a cópia de segurança de vez em quando."), sheet && /*#__PURE__*/React.createElement(Sheet, {
+    onClose: () => setSheet(null)
+  }, sheet.trocar ? /*#__PURE__*/React.createElement(FormTrocarSenha, {
+    cofre: cofre,
+    onSalvar: async nova => {
+      const sal = crypto.getRandomValues(new Uint8Array(16));
+      const chave = await derivarChave(nova, sal, COFRE_ITER);
+      const s = {
+        chave,
+        sal,
+        iter: COFRE_ITER
+      };
+      await salvar(itens, s);
+      setSessao(s);
+      setSheet(null);
+      avisar("Senha de acesso trocada");
+    },
+    onCancelar: () => setSheet(null)
+  }) : /*#__PURE__*/React.createElement(FormSenha, {
+    inicial: sheet.item,
+    onSalvar: salvarItem,
+    onCancelar: () => setSheet(null)
+  })));
+}
+function FormSenha({
+  inicial,
+  onSalvar,
+  onCancelar
+}) {
+  const [nome, setNome] = useState(inicial ? inicial.nome : "");
+  const [usuario, setUsuario] = useState(inicial ? inicial.usuario : "");
+  const [senha, setSenha] = useState(inicial ? inicial.senha : "");
+  const [obs, setObs] = useState(inicial && inicial.obs || "");
+  const [ver, setVer] = useState(false);
+  const valido = nome.trim() && senha;
+  return /*#__PURE__*/React.createElement("form", {
+    className: "cc-form",
+    onSubmit: e => {
+      e.preventDefault();
+      if (valido) onSalvar({
+        nome: nome.trim(),
+        usuario: usuario.trim(),
+        senha,
+        obs: obs.trim()
+      });
+    }
+  }, /*#__PURE__*/React.createElement("h2", {
+    className: "cc-sheet-titulo"
+  }, inicial ? "Editar senha" : "Nova senha"), /*#__PURE__*/React.createElement("div", {
+    className: "cc-campo"
+  }, /*#__PURE__*/React.createElement("label", {
+    htmlFor: "fsN"
+  }, "Nome (site ou app)"), /*#__PURE__*/React.createElement("input", {
+    id: "fsN",
+    value: nome,
+    onChange: e => setNome(e.target.value),
+    placeholder: "Ex.: Gmail, Nubank, Netflix",
+    autoComplete: "off"
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "cc-campo"
+  }, /*#__PURE__*/React.createElement("label", {
+    htmlFor: "fsU"
+  }, "E-mail ou usuário"), /*#__PURE__*/React.createElement("input", {
+    id: "fsU",
+    value: usuario,
+    onChange: e => setUsuario(e.target.value),
+    autoComplete: "off",
+    autoCapitalize: "none"
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "cc-campo"
+  }, /*#__PURE__*/React.createElement("label", {
+    htmlFor: "fsS"
+  }, "Senha"), /*#__PURE__*/React.createElement("div", {
+    className: "cs-senha-campo"
+  }, /*#__PURE__*/React.createElement("input", {
+    id: "fsS",
+    type: ver ? "text" : "password",
+    value: senha,
+    onChange: e => setSenha(e.target.value),
+    autoComplete: "new-password",
+    autoCapitalize: "none"
+  }), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    className: "cs-mini",
+    "aria-label": ver ? "Esconder" : "Mostrar",
+    onClick: () => setVer(v => !v)
+  }, /*#__PURE__*/React.createElement(Icon, {
+    nome: ver ? "eyeOff" : "eye",
+    size: 16
+  }))), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    className: "cs-gerar",
+    onClick: () => {
+      setSenha(gerarSenha());
+      setVer(true);
+    }
+  }, "Gerar senha forte")), /*#__PURE__*/React.createElement("div", {
+    className: "cc-campo"
+  }, /*#__PURE__*/React.createElement("label", {
+    htmlFor: "fsO"
+  }, "Observação (opcional)"), /*#__PURE__*/React.createElement("input", {
+    id: "fsO",
+    value: obs,
+    onChange: e => setObs(e.target.value),
+    autoComplete: "off"
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "cc-sheet-acoes"
+  }, /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    className: "cc-btn cc-btn-secundario",
+    onClick: onCancelar
+  }, "Cancelar"), /*#__PURE__*/React.createElement("button", {
+    type: "submit",
+    className: "cc-btn cc-btn-primario",
+    disabled: !valido
+  }, "Salvar")));
+}
+function FormTrocarSenha({
+  cofre,
+  onSalvar,
+  onCancelar
+}) {
+  const [atual, setAtual] = useState("");
+  const [nova, setNova] = useState("");
+  const [rep, setRep] = useState("");
+  const [erro, setErro] = useState("");
+  const [ocupado, setOcupado] = useState(false);
+  const enviar = async e => {
+    e.preventDefault();
+    setErro("");
+    if (nova.length < 4) return setErro("A nova senha precisa ter pelo menos 4 caracteres.");
+    if (nova !== rep) return setErro("As novas senhas não estão iguais.");
+    setOcupado(true);
+    try {
+      await abrirCofre(atual, cofre);
+    } catch (err) {
+      setOcupado(false);
+      return setErro("A senha atual está errada.");
+    }
+    try {
+      await onSalvar(nova);
+    } catch (err) {
+      setErro("Não deu para trocar.");
+    }
+    setOcupado(false);
+  };
+  return /*#__PURE__*/React.createElement("form", {
+    className: "cc-form",
+    onSubmit: enviar
+  }, /*#__PURE__*/React.createElement("h2", {
+    className: "cc-sheet-titulo"
+  }, "Trocar senha de acesso"), /*#__PURE__*/React.createElement("div", {
+    className: "cc-campo"
+  }, /*#__PURE__*/React.createElement("label", {
+    htmlFor: "ftA"
+  }, "Senha atual"), /*#__PURE__*/React.createElement("input", {
+    id: "ftA",
+    type: "password",
+    value: atual,
+    onChange: e => setAtual(e.target.value)
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "cc-campo"
+  }, /*#__PURE__*/React.createElement("label", {
+    htmlFor: "ftN"
+  }, "Nova senha"), /*#__PURE__*/React.createElement("input", {
+    id: "ftN",
+    type: "password",
+    autoComplete: "new-password",
+    value: nova,
+    onChange: e => setNova(e.target.value)
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "cc-campo"
+  }, /*#__PURE__*/React.createElement("label", {
+    htmlFor: "ftR"
+  }, "Repita a nova senha"), /*#__PURE__*/React.createElement("input", {
+    id: "ftR",
+    type: "password",
+    autoComplete: "new-password",
+    value: rep,
+    onChange: e => setRep(e.target.value)
+  })), erro && /*#__PURE__*/React.createElement("div", {
+    className: "cs-erro"
+  }, erro), /*#__PURE__*/React.createElement("div", {
+    className: "cc-sheet-acoes"
+  }, /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    className: "cc-btn cc-btn-secundario",
+    onClick: onCancelar
+  }, "Cancelar"), /*#__PURE__*/React.createElement("button", {
+    type: "submit",
+    className: "cc-btn cc-btn-primario",
+    disabled: ocupado
+  }, ocupado ? "Trocando…" : "Trocar")));
 }
 function TabMais({
   tema,
@@ -2049,22 +2745,22 @@ function TabMais({
   totalContas
 }) {
   const escuro = tema === "escuro";
-  return React.createElement("section", {
+  return /*#__PURE__*/React.createElement("section", {
     className: "cc-secao"
-  }, React.createElement("h2", null, "Mais"), React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("h2", null, "Mais"), /*#__PURE__*/React.createElement("div", {
     className: "cc-mais-linha"
-  }, React.createElement("span", null, "Modo noturno"), React.createElement("button", {
+  }, /*#__PURE__*/React.createElement("span", null, "Modo noturno"), /*#__PURE__*/React.createElement("button", {
     className: `cc-switch ${escuro ? "on" : ""}`,
     onClick: () => setTema(escuro ? "claro" : "escuro"),
     "aria-label": "Alternar modo noturno"
-  }, React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("span", {
     className: "cc-switch-bolinha"
-  }))), React.createElement("div", {
+  }))), /*#__PURE__*/React.createElement("div", {
     className: "cc-mais-info"
-  }, React.createElement(Icon, {
+  }, /*#__PURE__*/React.createElement(Icon, {
     nome: "info",
     size: 14
-  }), " ", totalContas, " conta", totalContas === 1 ? "" : "s", " cadastrada", totalContas === 1 ? "" : "s", " neste dispositivo."), React.createElement("button", {
+  }), " ", totalContas, " conta", totalContas === 1 ? "" : "s", " cadastrada", totalContas === 1 ? "" : "s", " neste dispositivo."), /*#__PURE__*/React.createElement("button", {
     className: "cc-btn cc-btn-secundario",
     style: {
       width: "100%",
@@ -2072,10 +2768,10 @@ function TabMais({
       marginTop: 18
     },
     onClick: onLimpar
-  }, React.createElement(Icon, {
+  }, /*#__PURE__*/React.createElement(Icon, {
     nome: "shield",
     size: 15
-  }), " Apagar todos os dados"), React.createElement("div", {
+  }), " Apagar todos os dados"), /*#__PURE__*/React.createElement("div", {
     className: "cc-mais-dica"
   }, "Os dados ficam salvos neste navegador/aparelho. Se limpar os dados do navegador ou trocar de celular, eles não são transferidos automaticamente."));
 }
@@ -2085,13 +2781,13 @@ function TabBtn({
   nome,
   label
 }) {
-  return React.createElement("button", {
+  return /*#__PURE__*/React.createElement("button", {
     className: `cc-tab-btn ${ativo ? "ativo" : ""}`,
     onClick: onClick
-  }, React.createElement(Icon, {
+  }, /*#__PURE__*/React.createElement(Icon, {
     nome: nome,
     size: 20
-  }), React.createElement("span", null, label));
+  }), /*#__PURE__*/React.createElement("span", null, label));
 }
 function Sparkline({
   valores
@@ -2107,19 +2803,19 @@ function Sparkline({
     return `${x},${y}`;
   });
   const ultimo = pontos[pontos.length - 1] ? pontos[pontos.length - 1].split(",") : [0, 0];
-  return React.createElement("svg", {
+  return /*#__PURE__*/React.createElement("svg", {
     width: w,
     height: h,
     viewBox: `0 0 ${w} ${h}`,
     className: "cc-sparkline"
-  }, React.createElement("polyline", {
+  }, /*#__PURE__*/React.createElement("polyline", {
     points: pontos.join(" "),
     fill: "none",
     stroke: "var(--accent)",
     strokeWidth: "2",
     strokeLinecap: "round",
     strokeLinejoin: "round"
-  }), React.createElement("circle", {
+  }), /*#__PURE__*/React.createElement("circle", {
     cx: ultimo[0],
     cy: ultimo[1],
     r: "3",
@@ -2133,20 +2829,20 @@ function Dropdown({
 }) {
   const [aberto, setAberto] = useState(false);
   const atual = opcoes.find(o => o.id === valor) || opcoes[0];
-  return React.createElement("div", {
+  return /*#__PURE__*/React.createElement("div", {
     className: "cc-dropdown"
-  }, React.createElement("button", {
+  }, /*#__PURE__*/React.createElement("button", {
     className: "cc-dropdown-btn",
     onClick: () => setAberto(v => !v)
-  }, atual.nome, " ", React.createElement(Icon, {
+  }, atual.nome, " ", /*#__PURE__*/React.createElement(Icon, {
     nome: "chevronDown",
     size: 13
-  })), aberto && React.createElement(React.Fragment, null, React.createElement("div", {
+  })), aberto && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
     className: "cc-dropdown-fundo",
     onClick: () => setAberto(false)
-  }), React.createElement("div", {
+  }), /*#__PURE__*/React.createElement("div", {
     className: "cc-dropdown-menu"
-  }, opcoes.map(o => React.createElement("button", {
+  }, opcoes.map(o => /*#__PURE__*/React.createElement("button", {
     key: o.id,
     className: `cc-dropdown-item ${o.id === valor ? "selecionado" : ""}`,
     onClick: () => {
@@ -2159,13 +2855,13 @@ function Sheet({
   children,
   onClose
 }) {
-  return React.createElement("div", {
+  return /*#__PURE__*/React.createElement("div", {
     className: "cc-sheet-fundo",
     onClick: onClose
-  }, React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("div", {
     className: "cc-sheet",
     onClick: e => e.stopPropagation()
-  }, React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("div", {
     className: "cc-sheet-alca"
   }), children));
 }
@@ -2174,23 +2870,23 @@ function SeletorMes({
   onEscolher
 }) {
   const [ano, setAno] = useState(cursor.y);
-  return React.createElement("div", null, React.createElement("h2", {
+  return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", {
     className: "cc-sheet-titulo"
-  }, "Escolher mês"), React.createElement("div", {
+  }, "Escolher mês"), /*#__PURE__*/React.createElement("div", {
     className: "cc-picker-ano"
-  }, React.createElement("button", {
+  }, /*#__PURE__*/React.createElement("button", {
     onClick: () => setAno(a => a - 1)
-  }, React.createElement(Icon, {
+  }, /*#__PURE__*/React.createElement(Icon, {
     nome: "chevronLeft",
     size: 16
-  })), React.createElement("span", null, ano), React.createElement("button", {
+  })), /*#__PURE__*/React.createElement("span", null, ano), /*#__PURE__*/React.createElement("button", {
     onClick: () => setAno(a => a + 1)
-  }, React.createElement(Icon, {
+  }, /*#__PURE__*/React.createElement(Icon, {
     nome: "chevronRight",
     size: 16
-  }))), React.createElement("div", {
+  }))), /*#__PURE__*/React.createElement("div", {
     className: "cc-picker-meses"
-  }, MESES_ABREV.map((m, i) => React.createElement("button", {
+  }, MESES_ABREV.map((m, i) => /*#__PURE__*/React.createElement("button", {
     key: i,
     className: `cc-picker-mes ${ano === cursor.y && i === cursor.m ? "selecionado" : ""}`,
     onClick: () => onEscolher(ano, i)
@@ -2200,34 +2896,34 @@ function EscolhaTipo({
   onFixa,
   onAvulsa
 }) {
-  return React.createElement("div", {
+  return /*#__PURE__*/React.createElement("div", {
     className: "cc-escolha"
-  }, React.createElement("h2", {
+  }, /*#__PURE__*/React.createElement("h2", {
     className: "cc-sheet-titulo"
-  }, "O que você quer adicionar?"), React.createElement("button", {
+  }, "O que você quer adicionar?"), /*#__PURE__*/React.createElement("button", {
     className: "cc-opcao",
     onClick: onFixa
-  }, React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("span", {
     className: "cc-opcao-icone"
-  }, React.createElement(Icon, {
+  }, /*#__PURE__*/React.createElement(Icon, {
     nome: "clock",
     size: 18
-  })), React.createElement("span", null, React.createElement("strong", null, "Conta fixa"), React.createElement("small", null, "Energia, água, internet… se repete todo mês"))), React.createElement("button", {
+  })), /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("strong", null, "Conta fixa"), /*#__PURE__*/React.createElement("small", null, "Energia, água, internet… se repete todo mês"))), /*#__PURE__*/React.createElement("button", {
     className: "cc-opcao",
     onClick: onAvulsa
-  }, React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("span", {
     className: "cc-opcao-icone"
-  }, "📄"), React.createElement("span", null, React.createElement("strong", null, "Despesa avulsa"), React.createElement("small", null, "Um gasto pontual, fora da rotina"))));
+  }, "📄"), /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("strong", null, "Despesa avulsa"), /*#__PURE__*/React.createElement("small", null, "Um gasto pontual, fora da rotina"))));
 }
 function SeletorCategoria({
   valor,
   onChange
 }) {
-  return React.createElement("div", {
+  return /*#__PURE__*/React.createElement("div", {
     className: "cc-campo"
-  }, React.createElement("label", null, "Categoria"), React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("label", null, "Categoria"), /*#__PURE__*/React.createElement("div", {
     className: "cc-categorias"
-  }, CATEGORIAS.map(c => React.createElement("button", {
+  }, CATEGORIAS.map(c => /*#__PURE__*/React.createElement("button", {
     key: c.id,
     type: "button",
     className: `cc-categoria-chip ${valor === c.id ? "selecionada" : ""}`,
@@ -2235,7 +2931,7 @@ function SeletorCategoria({
       "--cor": c.cor
     },
     onClick: () => onChange(c.id)
-  }, React.createElement("span", null, c.emoji), React.createElement("span", null, c.nome)))));
+  }, /*#__PURE__*/React.createElement("span", null, c.emoji), /*#__PURE__*/React.createElement("span", null, c.nome)))));
 }
 function FormConta({
   inicial,
@@ -2250,7 +2946,7 @@ function FormConta({
     if (!inicial) setEmpresa(catById(categoria).empresaPadrao);
   }, [categoria]);
   const valido = empresa.trim() && Number(valor) > 0 && dia >= 1 && dia <= 31;
-  return React.createElement("form", {
+  return /*#__PURE__*/React.createElement("form", {
     className: "cc-form",
     onSubmit: e => {
       e.preventDefault();
@@ -2261,27 +2957,27 @@ function FormConta({
         diaVencimento: Number(dia)
       });
     }
-  }, React.createElement("h2", {
+  }, /*#__PURE__*/React.createElement("h2", {
     className: "cc-sheet-titulo"
-  }, inicial ? "Editar conta fixa" : "Nova conta fixa"), React.createElement(SeletorCategoria, {
+  }, inicial ? "Editar conta fixa" : "Nova conta fixa"), /*#__PURE__*/React.createElement(SeletorCategoria, {
     valor: categoria,
     onChange: setCategoria
-  }), React.createElement("div", {
+  }), /*#__PURE__*/React.createElement("div", {
     className: "cc-campo"
-  }, React.createElement("label", {
+  }, /*#__PURE__*/React.createElement("label", {
     htmlFor: "empresa"
-  }, "Empresa / fornecedor"), React.createElement("input", {
+  }, "Empresa / fornecedor"), /*#__PURE__*/React.createElement("input", {
     id: "empresa",
     value: empresa,
     onChange: e => setEmpresa(e.target.value),
     placeholder: "Ex.: Enel, Comgás…"
-  })), React.createElement("div", {
+  })), /*#__PURE__*/React.createElement("div", {
     className: "cc-campo-linha"
-  }, React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("div", {
     className: "cc-campo"
-  }, React.createElement("label", {
+  }, /*#__PURE__*/React.createElement("label", {
     htmlFor: "valor"
-  }, "Valor médio"), React.createElement("input", {
+  }, "Valor médio"), /*#__PURE__*/React.createElement("input", {
     id: "valor",
     type: "number",
     min: "0",
@@ -2290,24 +2986,24 @@ function FormConta({
     value: valor,
     onChange: e => setValor(e.target.value),
     placeholder: "0,00"
-  })), React.createElement("div", {
+  })), /*#__PURE__*/React.createElement("div", {
     className: "cc-campo"
-  }, React.createElement("label", {
+  }, /*#__PURE__*/React.createElement("label", {
     htmlFor: "dia"
-  }, "Dia do vencimento"), React.createElement("input", {
+  }, "Dia do vencimento"), /*#__PURE__*/React.createElement("input", {
     id: "dia",
     type: "number",
     min: "1",
     max: "31",
     value: dia,
     onChange: e => setDia(e.target.value)
-  }))), React.createElement("div", {
+  }))), /*#__PURE__*/React.createElement("div", {
     className: "cc-sheet-acoes"
-  }, React.createElement("button", {
+  }, /*#__PURE__*/React.createElement("button", {
     type: "button",
     className: "cc-btn cc-btn-secundario",
     onClick: onCancelar
-  }, "Cancelar"), React.createElement("button", {
+  }, "Cancelar"), /*#__PURE__*/React.createElement("button", {
     type: "submit",
     className: "cc-btn cc-btn-primario",
     disabled: !valido
@@ -2324,7 +3020,7 @@ function FormAvulsa({
   const [valor, setValor] = useState(inicial ? inicial.valor : "");
   const [vencimento, setVencimento] = useState(inicial && inicial.vencimento || `${mesAtual}-10`);
   const valido = empresa.trim() && Number(valor) > 0 && vencimento;
-  return React.createElement("form", {
+  return /*#__PURE__*/React.createElement("form", {
     className: "cc-form",
     onSubmit: e => {
       e.preventDefault();
@@ -2335,27 +3031,27 @@ function FormAvulsa({
         vencimento
       });
     }
-  }, React.createElement("h2", {
+  }, /*#__PURE__*/React.createElement("h2", {
     className: "cc-sheet-titulo"
-  }, inicial ? "Editar despesa avulsa" : "Nova despesa avulsa"), React.createElement(SeletorCategoria, {
+  }, inicial ? "Editar despesa avulsa" : "Nova despesa avulsa"), /*#__PURE__*/React.createElement(SeletorCategoria, {
     valor: categoria,
     onChange: setCategoria
-  }), React.createElement("div", {
+  }), /*#__PURE__*/React.createElement("div", {
     className: "cc-campo"
-  }, React.createElement("label", {
+  }, /*#__PURE__*/React.createElement("label", {
     htmlFor: "empresaA"
-  }, "Descrição"), React.createElement("input", {
+  }, "Descrição"), /*#__PURE__*/React.createElement("input", {
     id: "empresaA",
     value: empresa,
     onChange: e => setEmpresa(e.target.value),
     placeholder: "Ex.: Conserto do chuveiro"
-  })), React.createElement("div", {
+  })), /*#__PURE__*/React.createElement("div", {
     className: "cc-campo-linha"
-  }, React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("div", {
     className: "cc-campo"
-  }, React.createElement("label", {
+  }, /*#__PURE__*/React.createElement("label", {
     htmlFor: "valorA"
-  }, "Valor"), React.createElement("input", {
+  }, "Valor"), /*#__PURE__*/React.createElement("input", {
     id: "valorA",
     type: "number",
     min: "0",
@@ -2364,25 +3060,26 @@ function FormAvulsa({
     value: valor,
     onChange: e => setValor(e.target.value),
     placeholder: "0,00"
-  })), React.createElement("div", {
+  })), /*#__PURE__*/React.createElement("div", {
     className: "cc-campo"
-  }, React.createElement("label", {
+  }, /*#__PURE__*/React.createElement("label", {
     htmlFor: "vencA"
-  }, "Vencimento"), React.createElement("input", {
+  }, "Vencimento"), /*#__PURE__*/React.createElement("input", {
     id: "vencA",
     type: "date",
     value: vencimento,
     onChange: e => setVencimento(e.target.value)
-  }))), React.createElement("div", {
+  }))), /*#__PURE__*/React.createElement("div", {
     className: "cc-sheet-acoes"
-  }, React.createElement("button", {
+  }, /*#__PURE__*/React.createElement("button", {
     type: "button",
     className: "cc-btn cc-btn-secundario",
     onClick: onCancelar
-  }, "Cancelar"), React.createElement("button", {
+  }, "Cancelar"), /*#__PURE__*/React.createElement("button", {
     type: "submit",
     className: "cc-btn cc-btn-primario",
     disabled: !valido
   }, "Salvar")));
 }
-ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(ControleCasa, null));
+ReactDOM.createRoot(document.getElementById("root")).render(/*#__PURE__*/React.createElement(ControleCasa, null));
+
