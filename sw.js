@@ -1,7 +1,7 @@
 /* Controle Casa — guarda o app no aparelho para abrir sem internet.
    Com internet: busca a versão nova e atualiza a cópia guardada.
    Sem internet: usa a cópia guardada. */
-const CACHE = "controle-casa-v3";
+const CACHE = "controle-casa-v2";
 const ARQUIVOS = [
   "./",
   "./index.html",
